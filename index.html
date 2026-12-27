@@ -7,12 +7,12 @@
 <meta name="description" content="A coding agent writes the code that drives the robot, practises, and rewrites how it practises. Live results on RoboCasa, RUABench and RoboDojo. 中英文双版。">
 <meta property="og:title" content="Delegative Robot-Use Agents">
 <meta property="og:description" content="A coding agent writes the code that drives the robot, practises, and rewrites how it practises. Live results on three benchmarks.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23cfe1ea'/><path d='M4 12V7l5-3 3 3' fill='none' stroke='%231d5fc4' stroke-width='2'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23e0daf8'/><path d='M4 12V7l5-3 3 3' fill='none' stroke='%236a4ce2' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
 <style>
-:root{color-scheme:light;--field:#e6f0f4;--deep:#d5e4eb;--deep2:#465b67;--deepline:#b4c9d4;--past:#6f8d9d;--bg:#fff;--ink:#14242e;--ink2:#53656f;--line:#d9e2e7;--soft:#f3f7f9;--s1:#1d5fc4;--s2:#7b8b96;--s3:#00a383;--good:#0a7450;--h1:#d6e6f8;--h2:#a6cbf2;--h3:#5fa3e8;--h4:#1d5fc4;--ht:#14242e;--h4t:#fff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--field:#1b2b35;--deep:#22353f;--deep2:#a9bcc6;--deepline:#3d5461;--past:#8fabba;--bg:#121b21;--ink:#eaf1f4;--ink2:#a0b1ba;--line:#2b3a43;--soft:#17232a;--s1:#4a9bf0;--s2:#8d9ca6;--s3:#00a888;--good:#43c595;--h1:#143353;--h2:#1a4c80;--h3:#2468b0;--h4:#84b9f3;--ht:#fff;--h4t:#121b21}}
+:root{color-scheme:light;--field:#f0edf9;--deep:#e0f1ea;--deep2:#55536a;--deepline:#cbc6de;--past:#8d86ad;--bg:#fff;--ink:#211d33;--ink2:#5f5b70;--line:#e3e0ec;--soft:#f8f7fc;--s1:#6a4ce2;--s2:#85829a;--s3:#00a383;--good:#0a7450;--h1:#e5dffa;--h2:#c6b9f5;--h3:#a08bef;--h4:#6a4ce2;--ht:#211d33;--h4t:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--field:#262138;--deep:#1c312b;--deep2:#b4b0c6;--deepline:#48425f;--past:#9b94ba;--bg:#17151f;--ink:#f0eef6;--ink2:#aaa6ba;--line:#33303f;--soft:#1e1b29;--s1:#9887ef;--s2:#96939f;--s3:#00a888;--good:#43c595;--h1:#322a58;--h2:#473a86;--h3:#5f4cb8;--h4:#b5a8f7;--ht:#fff;--h4t:#17151f}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -62,10 +62,10 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .who{border-top:1px solid var(--deepline)}
 .who span{display:block;font-size:14px;color:var(--deep2)}
 .cell{border-top:1px solid var(--deepline);display:flex;align-items:center}
-.cell i{display:flex;align-items:center;width:100%;height:38px;padding:0 12px;font-style:normal;font-size:14px;background:var(--field);color:var(--deep2);line-height:1.2}
-.cell .past{background:color-mix(in srgb,var(--past) 55%,var(--deep))}
+.cell i{display:flex;align-items:center;width:100%;height:38px;padding:0 12px;font-style:normal;font-size:14px;background:color-mix(in srgb,var(--bg) 60%,var(--deep));color:var(--deep2);line-height:1.2}
+.cell .past{background:color-mix(in srgb,var(--s1) 34%,var(--deep))}
 .cell .cur{background:var(--s1);color:#fff;font-weight:600}
-@media (prefers-color-scheme:dark){.cell .cur{color:#121b21}}
+@media (prefers-color-scheme:dark){.cell .cur{color:#17151f}}
 .cell .skip{background:none;border:1px dashed var(--past)}
 .cell .lab{display:none}
 .results{background:var(--soft)}
@@ -103,7 +103,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .tabs button{border:1px solid var(--deepline);background:none;padding:8px 20px;min-height:44px;cursor:pointer;border-radius:99px}
 .tabs button:hover{background:var(--soft)}
 .tabs [aria-pressed=true]{background:var(--s1)!important;border-color:var(--s1);color:#fff;font-weight:600}
-@media (prefers-color-scheme:dark){.tabs [aria-pressed=true]{color:#121b21}}
+@media (prefers-color-scheme:dark){.tabs [aria-pressed=true]{color:#17151f}}
 .heat{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,3vw,44px);align-content:start}
 .heat>h3,.heat>.small{grid-column:1/-1}.heat>.small{margin-top:-26px}
 table{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px}
@@ -157,7 +157,7 @@ gen0:"Generation 0",gen2:"Generation 2",hero0:"Opens it in 1 of 5 tries",hero2:"
 heroNote:"“Open the dishwasher door.” The agent never practised this task. It is our clearest gain, not a typical one: the averages are below.",
 steps:[["Write code","Practises new tasks and edits the robot code"],["Check it","Keeps the new code only if it scores at least as well"],["Improve its method","Rewrites its own notes and tools for next time"],["Test on unseen tasks","Frozen code, no language model"]],
 nowTitle:"Right now",nowSub:"One generation is one pass through these four steps.",genOf:(a,b)=>`Generation ${a} of ${b}`,skip:"from generation 1",paused:"Paused",done:"Finished",
-h2Results:"Does practice carry over?",pResults:"Blue is what matters: tasks the agent has never practised. The dashed grey line shows tasks it has practised. The shaded band is a 95% interval over tasks.",
+h2Results:"Does practice carry over?",pResults:"Purple is what matters: tasks the agent has never practised. The dashed grey line shows tasks it has practised. The shaded band is a 95% interval over tasks.",
 about:{robocasa:"Kitchen tasks with a mobile arm",ruabench:"Things that move on their own: conveyors, turntables, liquids",robodojo:"Table-top tasks with two arms"},
 set:{atomic_unseen:"Unseen, single-step",composite_unseen:"Unseen, multi-step",unseen_tasks:"Unseen"},practised:"Practised tasks",nTasks:(s,n)=>`${s} (${n} tasks)`,
 of:(pc,k,first)=>(pc?"of tries succeed on ":"of 100 points on ")+(k==="atomic_unseen"?"unseen single-step tasks":"unseen tasks")+(first==null?"":`. It was ${first}${pc} at the start`)+".",none:"No result yet.",empty:"The first score appears here when the first test ends.",
@@ -178,7 +178,7 @@ gen0:"第 0 代",gen2:"第 2 代",hero0:"5 次里打开 1 次",hero2:"5 次里�
 heroNote:"任务是“打开洗碗机的门”，agent 从没练习过。这是进步最明显的一个任务，不代表平均水平，平均成绩见下方。",
 steps:[["写代码","练习新任务，修改控制机器人的代码"],["检查","新代码得分不低于旧代码才保留"],["改进方法","改写自己的笔记和工具，留给下一轮"],["测试没见过的任务","代码冻结，不运行语言模型"]],
 nowTitle:"现在的进度",nowSub:"走完这四步就是一代。",genOf:(a,b)=>`第 ${a} 代，共到第 ${b} 代`,skip:"第 1 代开始有",paused:"已暂停",done:"已完成",
-h2Results:"练习能带到新任务上吗？",pResults:"重点看蓝线：agent 从没练习过的任务。灰色虚线是练习过的任务。浅色区域是按任务计算的 95% 区间。",
+h2Results:"练习能带到新任务上吗？",pResults:"重点看紫线：agent 从没练习过的任务。灰色虚线是练习过的任务。浅色区域是按任务计算的 95% 区间。",
 about:{robocasa:"厨房任务，可移动的单臂机器人",ruabench:"会自己动的东西：传送带、转盘、液体",robodojo:"桌面任务，双臂机器人"},
 set:{atomic_unseen:"没见过，单步",composite_unseen:"没见过，多步",unseen_tasks:"没见过"},practised:"练习过的任务",nTasks:(s,n)=>`${s}（${n} 个任务）`,
 of:(pc,k,first)=>(k==="atomic_unseen"?"没见过的单步任务上的":"没见过的任务上的")+(pc?"成功率":"平均得分，满分 100")+(first==null?"":`。最开始是 ${first}${pc}`)+"。",none:"还没有成绩。",empty:"第一次测试结束后，成绩会显示在这里。",
