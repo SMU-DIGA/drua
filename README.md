@@ -1,0 +1,5 @@
+# drua
+
+A coding agent practises robot tasks, then rewrites how it practises. Every version of its code is frozen and tested on tasks it has never seen, with no language model running.
+
+This repository holds the live results page for RoboCasa, RUABench and RoboDojo: `index.html`, the numbers in `data.json`, and short clips. The source code is not public yet.
