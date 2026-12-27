@@ -3,106 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>drua: a coding agent learns robot control, live</title>
-<meta name="description" content="A coding agent practises robot tasks and rewrites its own way of practising. Follow the experiment as it runs on three benchmarks.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23257de0'/></svg>">
+<title>Delegative Robot-Use Agents</title>
+<meta name="description" content="A coding agent writes the code that drives the robot, practises, and rewrites how it practises. Follow the experiment live on RoboCasa, RUABench and RoboDojo.">
+<meta property="og:title" content="Delegative Robot-Use Agents">
+<meta property="og:description" content="A coding agent writes the code that drives the robot, practises, and rewrites how it practises. Live results on three benchmarks.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ff6a2b'/><path d='M4 12V7l5-3 3 3' fill='none' stroke='%2317181a' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e3e3e3;--soft:#f5f5f4;--s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#0a7d1c;--bad:#8a8a8a;--h0:#f1f1f0;--h1:#cce3fd;--h2:#9dc8f7;--h3:#519ced;--h4:#1b64be;--h1t:#191919;--h3t:#191919;--h4t:#fff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#343434;--soft:#222;--s1:#338ced;--s2:#e76624;--s3:#00a888;--good:#3cc552;--bad:#8a8a8a;--h0:#262626;--h1:#0e3d7e;--h2:#1757ac;--h3:#2370cd;--h4:#6aabf1;--h1t:#efefef;--h3t:#fff;--h4t:#191919}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-main,header{max-width:1120px;margin:0 auto;padding:0 24px}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;font-size:14px}
-.mark{font-weight:700;font-size:20px;letter-spacing:-.02em}
-.live{color:var(--ink2);display:flex;gap:8px;align-items:center}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--bad);flex:none}
-.on .dot,.dot.on{background:var(--good)}
-h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;letter-spacing:-.03em;font-weight:650;margin:40px 0 18px;max-width:19em;text-wrap:balance}
-.lede{font-size:18px;color:var(--ink2);max-width:42em;margin:0 0 48px}
-section{border-top:1px solid var(--line);padding:32px 0 44px}
-h2{font-size:22px;letter-spacing:-.015em;font-weight:650;margin:0 0 4px}
-h3{font-size:16px;font-weight:650;margin:0}
-.sub{color:var(--ink2);margin:0 0 24px;max-width:46em}
-.small{font-size:13px;color:var(--ink2)}
-.runs{display:grid;gap:18px}
-.run{display:grid;grid-template-columns:150px 1fr 170px;gap:20px;align-items:center}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;list-style:none;margin:0;padding:0;font-size:13px}
-.steps li{border-top:3px solid var(--line);padding-top:7px;color:var(--ink2)}
-.steps .past{border-color:var(--ink2)}
-.steps .cur{border-color:var(--s1);color:var(--ink);font-weight:600}
-.run .when{text-align:right}
-.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.chart svg{display:block;width:100%;height:auto;overflow:visible;margin-top:12px;outline-offset:4px}
+:root{color-scheme:light;--field:#ff6a2b;--on:#17181a;--deep:#17181a;--deepink:#f4f4f2;--deep2:#b3b5b8;--deepline:#3d4045;--bg:#fff;--ink:#17181a;--ink2:#5b5e63;--line:#dfe1e3;--soft:#f1f2f3;--s1:#e8500a;--s2:#257de0;--s3:#00a383;--good:#0a7d1c;--h1:#fde0d1;--h2:#fbb896;--h3:#f5854f;--h4:#bf3f05;--ht:#17181a;--h4t:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--field:#f0602a;--deep:#0e0f10;--bg:#17181a;--ink:#f0f0ee;--ink2:#a9acb0;--line:#35383c;--soft:#222427;--s1:#f0692c;--s2:#338ced;--s3:#00a888;--good:#3cc552;--h1:#4a2413;--h2:#7d3412;--h3:#b84711;--h4:#ff9a68;--ht:#fff;--h4t:#17181a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,5.5vw,84px) max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,.big{font-stretch:112%;letter-spacing:-.025em;font-weight:650;margin:0}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:1;text-wrap:balance}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.08;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:650;margin:0}
+p{margin:0}
+.small{font-size:14px;color:var(--ink2)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.6vw,52px);align-items:start}
+.nb{white-space:nowrap}
+.head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.6vw,52px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
+.head p{grid-column:span 2;font-size:18px;color:var(--ink2)}
+.hero{background:var(--field);color:var(--on);padding-top:22px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:clamp(36px,5vw,76px)}
+.top b{font-size:22px;font-stretch:112%;letter-spacing:-.02em}
+.live{display:flex;gap:9px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;flex:none}
+.on .dot{background:currentColor}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4.5vw,72px);align-items:center}
+.lede{font-size:clamp(18px,1.55vw,21px);line-height:1.5;margin-top:26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair button{all:unset;cursor:pointer;display:block;background:var(--deep);color:var(--deepink)}
+.pair video{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pair span{display:block;padding:12px 14px 14px;font-size:15px;line-height:1.35}
+.pair b{display:block;font-size:19px;font-stretch:108%}
+.note{font-size:15px;margin-top:14px}
+button:focus-visible,svg:focus-visible,a:focus-visible{outline:3px solid var(--s2);outline-offset:3px}
+.now{background:var(--deep);color:var(--deepink);padding-block:clamp(30px,3.4vw,46px)}
+.now .row span,.when{color:var(--deep2);font-size:15px}
+.gens{display:flex;gap:4px;margin:16px 0 14px}
+.gens i{flex:1;height:8px;background:var(--deepline)}
+.gens .past{background:var(--deepink)}
+.gens .cur{background:var(--field)}
+@media (prefers-reduced-motion:no-preference){.gens .cur{animation:p 2.4s ease-in-out infinite}}
+@keyframes p{50%{opacity:.45}}
+.phase{font-size:22px;font-weight:600;font-stretch:108%;line-height:1.25}
+.about{min-height:2.9em}
+.big{font-size:clamp(46px,5vw,68px);line-height:1;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.big span{display:block;font-size:15px;line-height:1.4;letter-spacing:0;font-weight:400;font-stretch:100%;color:var(--ink2);margin-top:8px;min-height:2.8em}
+.chart svg{display:block;width:100%;max-width:460px;height:auto;overflow:visible;margin-top:10px}
 .chart text{font-size:12px;fill:var(--ink2)}
-.chart text.end{fill:var(--ink);font-weight:600}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);margin-top:10px;min-height:42px;align-content:flex-start}
-.key{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
-.verdict{margin:12px 0 0;font-size:14px}
-.empty{height:190px;display:grid;place-items:center;text-align:center;background:var(--soft);color:var(--ink2);font-size:14px;padding:20px;margin-top:12px}
-#tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 16px #0002;padding:8px 10px;font-size:13px;display:none;z-index:9;border-radius:4px}
-#tip b{font-variant-numeric:tabular-nums}
-.film{margin-bottom:30px}
-.takes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;margin-top:10px;padding-bottom:6px}
-.take{max-width:360px}
-.take video{width:100%;display:block;background:var(--soft)}
-.take p{margin:6px 0 0;font-size:13px;color:var(--ink2)}
-.ok{color:var(--good);font-weight:600}
-.heat{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:start}
-table{border-collapse:separate;border-spacing:2px;width:100%;font-size:12.5px;table-layout:auto}
-th{font-weight:400;color:var(--ink2);text-align:left;padding:2px 4px}
-thead th+th{text-align:center}
-tbody th{overflow-wrap:anywhere}
-td{text-align:center;width:36px;padding:2px 0;font-variant-numeric:tabular-nums}
-.v0{background:var(--h0);color:var(--ink2)}.v1{background:var(--h1);color:var(--h1t)}.v2{background:var(--h2);color:var(--h1t)}.v3{background:var(--h3);color:var(--h3t)}.v4{background:var(--h4);color:var(--h4t)}
-tbody tr.grp th{padding-top:10px;color:var(--ink);font-weight:600}
-.log{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
-.log li:first-child{border-top:0;padding-top:0}
-.log p{margin:2px 0 0;color:var(--ink2);overflow-wrap:anywhere}
-.notes{margin:0;padding-left:20px;max-width:48em}
-.notes li{margin-bottom:8px}
-@media (max-width:860px){.charts,.heat{grid-template-columns:1fr}.run{grid-template-columns:1fr;gap:8px}.run .when{text-align:left}.log li{grid-template-columns:1fr;gap:2px}main,header{padding-left:18px;padding-right:18px}h1{margin-top:22px}.legend{min-height:0}.steps{font-size:12px}}
+.chart text.end{fill:var(--ink);font-weight:650;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink2);margin-top:12px;min-height:46px;align-content:flex-start}
+.key{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:7px}
+.verdict{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.verdict b{display:block;font-size:18px}
+.empty{max-width:460px;aspect-ratio:330/220;display:grid;place-items:center;text-align:center;background:var(--soft);color:var(--ink2);font-size:15px;padding:24px;margin-top:10px}
+#tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 20px #0003;padding:10px 12px;font-size:14px;display:none;z-index:9}
+.films{background:var(--soft)}
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(20px,3vw,44px);padding:26px 0;border-top:1px solid var(--line)}
+.film:last-child{padding-bottom:0}
+.say{margin-top:12px;font-size:16px}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 10px}
+.take{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;background:var(--bg)}
+.take video{display:block;width:100%;aspect-ratio:2;object-fit:cover}
+.cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 10px;padding:8px 10px 9px;font-size:14px}
+.ok{color:var(--good);font-weight:650}.no{color:var(--ink2)}
+table{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px;margin-top:12px}
+th{font-weight:400;text-align:left;padding:3px 6px 3px 0}
+thead th{color:var(--ink2)}thead th+th{text-align:center;padding:3px 0}
+td{text-align:center;width:40px;padding:5px 0;font-variant-numeric:tabular-nums}
+.v0{background:var(--soft);color:var(--ink2)}.v1{background:var(--h1);color:var(--ht)}.v2{background:var(--h2);color:var(--ht)}.v3{background:var(--h3);color:var(--ht)}.v4{background:var(--h4);color:var(--h4t);font-weight:650}
+.grp th{padding-top:14px;font-weight:650}
+.rest{font-size:14px;color:var(--ink2);margin-top:12px;overflow-wrap:anywhere}.rest b{color:var(--ink);font-weight:600}
+.wide{grid-column:span 2}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,3.6vw,52px)}.stack>*+*{margin-top:36px}
+.story{border-top:1px solid var(--line)}
+#log ol{list-style:none;margin:16px 0 0;padding:0}
+#log li{padding:14px 0 16px;border-top:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
+#log li p{color:var(--ink2);margin-top:4px}
+.fine{background:var(--deep);color:var(--deepink)}
+.fine .head p,.fine .three p{color:var(--deep2)}
+.fine h3{margin-bottom:6px}.fine .three p{font-size:16px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(36px,4vw,60px);padding-top:20px;border-top:1px solid var(--deepline);font-size:15px;color:var(--deep2)}
+.foot a{color:var(--deepink)}
+@media (max-width:860px){.three,.head,.stage,.film{grid-template-columns:minmax(0,1fr)}.head{gap:12px}.head p,.wide{grid-column:auto}.about,.big span,.legend{min-height:0}.film{gap:14px}}
+@media (max-width:620px){.two{grid-template-columns:minmax(0,1fr)}.two>*+*{margin-top:22px}}
+@media (max-width:480px){.takes{grid-template-columns:1fr 1fr;gap:8px}.cap{padding:7px 8px}}
 </style>
 </head>
 <body>
-<header><span class="mark">drua</span><span class="live" id="live"><span class="dot"></span><span>Loading</span></span></header>
-<main>
-<h1>A coding agent practises robot tasks, then rewrites how it practises.</h1>
-<p class="lede">Claude Code writes plain Python that controls simulated robots. After each batch of tasks it also revises its own notes and tools for the next one. Every version is then frozen and tested on tasks the agent has never seen, with no language model running. This page follows the experiment while it happens.</p>
+<header class="band hero"><div class="in">
+<div class="top"><b>drua</b><span class="live" id="live"><span class="dot"></span><span>Loading</span></span></div>
+<div class="stage">
+<div><h1>Delegative <span class="nb">Robot-Use</span> Agents</h1>
+<p class="lede">The agent does not drive the robot. It writes the code that does. Claude Code practises on a few tasks, improves its Python, then rewrites its own notes and tools for the next round. Each version is frozen and tested on tasks it has never seen, with no language model running.</p></div>
+<div><div class="pair">
+<button type="button" aria-label="Play or pause: generation 0 fails to open the dishwasher"><video src="hero/g0.mp4" poster="hero/g0.jpg" muted loop playsinline preload="auto"></video><span><b>Generation 0</b>Opens it in 1 of 5 tries</span></button>
+<button type="button" aria-label="Play or pause: generation 2 opens the dishwasher"><video src="hero/g2.mp4" poster="hero/g2.jpg" muted loop playsinline preload="auto"></video><span><b>Generation 2</b>Opens it in 4 of 5 tries</span></button>
+</div><p class="note">“Open the dishwasher door.” The agent never practised this task. It is our clearest gain, not a typical one: the averages are below.</p></div>
+</div></div></header>
 
-<section><h2>Right now</h2><p class="sub">Each generation goes through four steps.</p><div class="runs" id="runs"></div></section>
-<section><h2>Does practice carry over to new tasks?</h2><p class="sub">The blue line is what matters: tasks the agent has never practised. The band is a 95% interval over tasks.</p><div class="charts" id="charts"></div></section>
-<section id="films" hidden><h2>The same scene, one generation later</h2><p class="sub">Unseen tasks, each filmed on one fixed scene. These are not typical: we picked three RoboCasa tasks that some generation had solved and one, Open Oven, that none had. The RUABench task was the only one with any score when we chose it. The RoboDojo task was chosen before there were results. Runs are repeated for filming, so a clip can differ from the score.</p><div id="filmlist"></div></section>
-<section><h2>Every unseen task</h2><p class="sub">Score out of 100 for each generation. The agent never sees these results.</p><div class="heat" id="heat"></div></section>
-<section><h2>What happened</h2><p class="sub">Times are in your time zone.</p><ol class="log" id="log"></ol></section>
-<section><h2>Before you quote these numbers</h2>
-<ul class="notes">
-<li>This is one run per benchmark, still going. The control experiments that would show the agent's self-revision is what helps have not been run.</li>
-<li>RUABench and RoboDojo run on our port to Isaac Sim 6.1, not the official 5.1. Their scores cannot be compared with the official leaderboards.</li>
-<li>RoboDojo is used here as a research test set, not as a leaderboard entry. The agent practises on object placements we generate; the official scenes are used only for unseen tasks.</li>
-<li>The policies read depth images and camera calibration. In RUABench and RoboDojo, the simulation waits while the policy computes.</li>
-<li>RoboCasa counts full successes. RUABench and RoboDojo give partial credit. Practised tasks change as more are added, so that line is not a fixed yardstick.</li>
-<li>The source code is not public yet.</li>
-</ul></section>
+<section class="band now" aria-label="Right now"><div class="in three" id="runs"></div></section>
+
+<main>
+<section class="band"><div class="in"><div class="head"><h2>Does practice carry over?</h2><p>Orange is what matters: tasks the agent has never practised. Blue shows tasks it has practised. The shaded band is a 95% interval over tasks.</p></div><div class="three" id="charts"></div></div></section>
+<section class="band films" id="films" hidden><div class="in"><div class="head"><h2>Same scene, each generation</h2><p>All of these are unseen tasks, but not typical ones. We picked three RoboCasa tasks that some generation had solved and one, Open Oven, that none had. The RUABench task was the only one with any score when we chose it. The RoboDojo task was chosen before there were results. Runs are repeated for filming, so a clip can differ from the score.</p></div><div id="filmlist"></div></div></section>
+<section class="band"><div class="in"><div class="head"><h2>Every unseen task</h2><p>Score out of 100, by generation. The agent never sees these results.</p></div><div class="three" id="heat"></div></div></section>
+<section class="band story"><div class="in"><div class="head"><h2>What happened so far</h2><p>Each generation practises five new tasks. New code is kept only if it scores at least as well as the old code. Times are in your time zone.</p></div><div class="three" id="log"></div></div></section>
 </main>
+
+<footer class="band fine"><div class="in"><div class="head"><h2>Before you quote these numbers</h2><p>The experiment is still running, and these limits apply to everything above.</p></div>
+<div class="three">
+<div><h3>One run each</h3><p>There is a single run per benchmark. The control experiments that would show whether self-revision is what helps have not been run.</p></div>
+<div><h3>Not leaderboard scores</h3><p>RUABench and RoboDojo run on our port to Isaac Sim 6.1, not the official 5.1. Their scores cannot be compared with the official leaderboards.</p></div>
+<div><h3>RoboDojo is a test set here</h3><p>The agent practises on object placements we generate. The official scenes are used only for unseen tasks, and we do not enter the leaderboard.</p></div>
+<div><h3>What the robot code gets</h3><p>It reads depth images and camera calibration. In RUABench and RoboDojo, the simulation waits while the code computes.</p></div>
+<div><h3>Different kinds of score</h3><p>RoboCasa counts full successes. RUABench and RoboDojo give partial credit.</p></div>
+<div><h3>Practised tasks change</h3><p>More tasks join the practised set each generation, so the blue line is not a fixed yardstick.</p></div>
+</div>
+<div class="foot"><span>Delegative Robot-Use Agents. The source code is not public yet.</span><a href="https://github.com/SMU-DIGA/drua">This page on GitHub</a></div></div></footer>
 <div id="tip" role="status"></div>
 <script>
-const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg", COL=["var(--s1)","var(--s3)"], SEEN="var(--s2)";
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg", COL=["var(--s1)","var(--s3)"], SEEN="var(--s2)", calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k==="class"?e.className=a[k]:e.setAttribute(k,a[k]);e.append(...c.filter(x=>x!=null));return e};
 const sv=(t,a={},s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;return e};
 const ago=s=>{const m=Math.max(0,Math.round((Date.now()/1000-s)/60));return m<1?"just now":m<60?m+" min":m<2880?Math.floor(m/60)+" h "+m%60+" min":Math.floor(m/1440)+" days"};
 const words=t=>/[a-z][A-Z]/.test(t)?t.replace(/([a-z])([A-Z])/g,"$1 $2"):t.replace(/_/g," ");
+const names=ts=>ts.flatMap((t,i)=>[el("span",{class:/^[A-Z0-9-]+$/.test(t)?"nb":""},words(t)),i<ts.length-1?", ":"."]);
 const signed=x=>(x>0?"+":x<0?"−":"")+Math.abs(x);
 let shown="";
 
-function runs(d){$("runs").replaceChildren(...d.benchmarks.map(b=>{const n=b.now,going=n.state==="running";
-  return el("div",{class:"run"},el("div",{},el("h3",{},b.name),el("div",{class:"small"},`Generation ${n.gen} of ${n.total}`)),
-    el("ol",{class:"steps"},...d.phases.map((p,i)=>{const skip=i===2&&n.gen===0;return el("li",{class:n.state==="finished"||i<n.phase?"past":i===n.phase?"cur":"",...(i===n.phase?{"aria-current":"step"}:{})},skip?p+" (from generation 1)":p)})),
-    el("div",{class:"small when"},n.state==="finished"?"Finished":going?`In this step for ${ago(n.since)}`:"Paused"))}))}
+function runs(d){$("runs").replaceChildren(...d.benchmarks.map(b=>{const n=b.now,end=n.state==="finished";
+  return el("div",{class:"run"},el("div",{class:"row"},el("h3",{},b.name),el("span",{},`Generation ${n.gen} of ${n.total}`)),
+    el("div",{class:"gens","aria-hidden":"true"},...Array.from({length:n.total+1},(_,i)=>el("i",{class:end||i<n.gen?"past":i===n.gen?"cur":""}))),
+    el("p",{class:"phase"},end?"Finished":d.phases[n.phase]),
+    el("p",{class:"when"},end?"All generations are done.":n.state!=="running"?"Paused.":`Step ${n.phase+1} of 4, for ${ago(n.since)}`))}))}
 
 function chart(b){
-  const box=el("div",{class:"chart"},el("h3",{},b.name),el("div",{class:"small"},b.about));
-  if(!b.gens.length){box.append(el("div",{class:"empty"},"The first version is being written and tested. Its score appears here when the test ends."));return box}
+  const last=b.gens.at(-1),k0=b.sets[0].key,pc=b.metric==="success rate"?"%":"";
+  const box=el("div",{class:"chart"},el("h3",{},b.name),el("p",{class:"small about"},b.about),
+    el("p",{class:"big"},last?last.sets[k0].mean+pc:"–",last?el("span",{},(pc?" of tries succeed":" of 100 points")+` on ${b.sets[0].label.toLowerCase()} tasks`+(b.gens.length>1?`, ${b.gens[0].sets[k0].mean}${pc} at the start`:"")):el("span",{}," no result yet")));
+  if(!b.gens.length){box.append(el("div",{class:"empty"},"The first score appears here when the first test ends."));return box}
   const S=b.sets.map((s,i)=>({name:s.label+` (${s.n} tasks)`,col:COL[i],pts:b.gens.map(g=>[g.practised,g.sets[s.key].mean,g.sets[s.key].ci])}));
   const seen=b.gens.filter(g=>g.seen!=null).map(g=>[g.practised,g.seen]);if(seen.length)S.push({name:"Practised tasks",col:SEEN,pts:seen});
   const W=330,H=220,L=30,R=34,T=10,B=36,xs=b.gens.map(g=>g.practised),step=b.gens.length>1?xs[1]-xs[0]:5,xm=Math.max(step*b.now.total,xs.at(-1)),
@@ -131,26 +176,26 @@ function chart(b){
   box.append(el("p",{class:"verdict"},q?el("b",{},q.ci[0]>0?"Better than the first version. ":q.ci[1]<0?"Worse than the first version. ":"No clear gain yet. "):null,q?`Unseen tasks: ${signed(q.mean)} ${unit} since generation 0 (95% interval ${signed(q.ci[0])} to ${signed(q.ci[1])}).`:"This is the starting point, before any practice."));
   return box}
 
-function films(d){const rows=d.benchmarks.flatMap(b=>b.clips.map(c=>el("div",{class:"film"},el("h3",{},`${b.name}: ${words(c.task)}`),el("div",{class:"small"},`Instruction: “${c.instruction}”`),
-  el("div",{class:"takes"},...c.takes.map(t=>el("div",{class:"take"},Object.assign(el("video",{src:t.file,loop:"",playsinline:"",preload:"metadata",controls:"","aria-label":`${words(c.task)}, generation ${t.gen}`}),{muted:true}),
-    el("p",{},`Generation ${t.gen}: `,t.success?el("span",{class:"ok"},"✓ solved"):el("span",{},"✗ not solved"+(t.score?`, score ${t.score}`:"")))))))));
-  $("films").hidden=!rows.length;$("filmlist").replaceChildren(...rows);
-  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});
-  document.querySelectorAll("video").forEach(v=>io.observe(v))}
+function films(d){const rows=d.benchmarks.flatMap(b=>b.clips.map(c=>el("article",{class:"film"},el("div",{},el("h3",{},words(c.task)),el("p",{class:"small"},b.name),el("p",{class:"say"},`“${c.instruction}”`)),
+  el("div",{class:"takes"},...c.takes.map(t=>{const v=Object.assign(el("video",{src:t.file,loop:"",playsinline:"",preload:"metadata"}),{muted:true}),
+    f=el("button",{type:"button",class:"take","aria-label":`Play or pause: ${words(c.task)}, generation ${t.gen}, ${t.success?"solved":"not solved"}`},v,el("span",{class:"cap"},el("b",{},`Generation ${t.gen}`),el("span",{class:t.success?"ok":"no"},t.success?"✓ solved":"✗ not solved"+(t.score?`, ${t.score} points`:""))));
+    f.onclick=()=>{v.dataset.held=v.paused?"":"1";v.paused?v.play():v.pause()};return f})))));
+  $("films").hidden=!rows.length;$("filmlist").replaceChildren(...rows);watch(document.querySelectorAll("#filmlist video"))}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm&&!e.target.dataset.held?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});
+const watch=vs=>vs.forEach(v=>io.observe(v));
+document.querySelectorAll(".pair button").forEach(b=>b.onclick=()=>{const v=b.querySelector("video");v.dataset.held=v.paused?"":"1";v.paused?v.play():v.pause()});watch(document.querySelectorAll(".pair video"));
 
-function heat(d){$("heat").replaceChildren(...d.benchmarks.map(b=>{const box=el("div",{},el("h3",{},b.name),el("div",{class:"small"},`${b.episodes} ${b.episodes===1?"try":"tries"} per task`));
-  if(!b.gens.length){box.append(el("p",{class:"small"},"No results yet."));return box}
-  const body=el("tbody");for(const s of b.sets){const cells=t=>b.gens.map(g=>g.sets[s.key].tasks[t]),ts=Object.keys(b.gens[0].sets[s.key].tasks),any=ts.filter(t=>cells(t).some(v=>v>0)),none=ts.length-any.length;
-    if(b.sets.length>1)body.append(el("tr",{class:"grp"},el("th",{colspan:b.gens.length+1},s.label)));
-    any.sort((p,q)=>cells(q).reduce((a,c)=>a+c,0)-cells(p).reduce((a,c)=>a+c,0)).forEach(t=>body.append(el("tr",{},el("th",{scope:"row"},words(t)),...cells(t).map(v=>el("td",{class:"v"+(v===0?0:v<=25?1:v<=50?2:v<=75?3:4)},String(v))))));
-    if(none)body.append(el("tr",{},el("th",{scope:"row",title:ts.filter(t=>!any.includes(t)).map(words).join(", ")},`${any.length?"Other":"All"} ${none} tasks`),...b.gens.map(()=>el("td",{class:"v0"},"0"))))}
-  box.append(el("table",{},el("thead",{},el("tr",{},el("th",{},"Generation"),...b.gens.map(g=>el("th",{scope:"col"},String(g.gen))))),body));return box}))}
+function heat(d){const table=(b,s)=>{const cells=t=>b.gens.map(g=>g.sets[s.key].tasks[t]),sum=t=>cells(t).reduce((a,c)=>a+c,0),ts=Object.keys(b.gens[0].sets[s.key].tasks),any=ts.filter(t=>sum(t)>0).sort((p,q)=>sum(q)-sum(p)),none=ts.filter(t=>!sum(t));
+    return el("div",{},any.length?el("table",{},el("thead",{},el("tr",{},el("th",{},b.sets.length>1?s.label:"Generation"),...b.gens.map(g=>el("th",{scope:"col","aria-label":`Generation ${g.gen}`},String(g.gen))))),
+      el("tbody",{},...any.map(t=>el("tr",{},el("th",{scope:"row"},words(t)),...cells(t).map(v=>el("td",{class:"v"+(v===0?0:v<=25?1:v<=50?2:v<=75?3:4)},String(v))))))):null,
+      none.length?el("p",{class:"rest"},el("b",{},`No score yet on ${none.length} tasks: `),...names(none)):null)};
+  const box=b=>el("div",{},el("h3",{},b.name),el("p",{class:"small"},b.gens.length?`${b.episodes} ${b.episodes===1?"try":"tries"} per task`:"No results yet."),b.gens.length?el("div",{class:b.sets.length>1?"two":""},...b.sets.map(s=>table(b,s))):null);
+  const [a,...rest]=d.benchmarks.map(box);a.className="wide";$("heat").replaceChildren(a,el("div",{class:"stack"},...rest))}
 
-function log(d){const ev=d.benchmarks.flatMap(b=>b.gens.map((g,i)=>({b,g,p:b.gens[i-1]}))).sort((a,b)=>b.g.time-a.g.time);
-  $("log").replaceChildren(...ev.map(({b,g,p})=>{const u=b.sets.map(s=>`${s.label.toLowerCase()} ${g.sets[s.key].mean}`).join(", ");
-    return el("li",{},el("time",{class:"small",datetime:new Date(g.time*1000).toISOString()},new Date(g.time*1000).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})),
-      el("div",{},el("h3",{},`${b.name}, generation ${g.gen}`),el("p",{},p?`Practised ${g.new_tasks.length} new tasks: ${g.new_tasks.map(words).join(", ")}.`:"Wrote a first version without trying it on any task."),
-        el("p",{},`Scores: ${u}${g.seen!=null?`, practised ${g.seen}`:""}.`+(p?` The code ${g.accepted?`was kept and went from ${p.lines} to ${g.lines} lines`:"did no better than the previous version and was dropped"}. The agent now carries ${g.tools} tools it wrote for itself.`:` ${g.lines} lines of code.`))))}))}
+function log(d){$("log").replaceChildren(...d.benchmarks.map(b=>el("div",{},el("h3",{},b.name),b.gens.length?null:el("p",{class:"small"},"Nothing finished yet."),el("ol",{},...b.gens.map((g,i)=>{const p=b.gens[i-1];
+  return el("li",{},el("div",{class:"row"},el("b",{},`Generation ${g.gen}`),el("time",{class:"small",datetime:new Date(g.time*1000).toISOString()},new Date(g.time*1000).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))),
+    el("p",{},...(p?["Practised ",...names(g.new_tasks)]:["Wrote a first version without trying any task."])),
+    el("p",{},(p?(g.accepted?`Code kept: ${p.lines} to ${g.lines} lines.`:"The new code did no better and was dropped.")+` ${g.tools} tools written for itself.`:`${g.lines} lines of code.`)))}).reverse()))))}
 
 function clock(d){const s=d.updated,old=Date.now()/1000-s>5400;const l=$("live");l.classList.toggle("on",!old&&d.benchmarks.some(b=>b.now.state==="running"));const a=ago(s);l.lastChild.textContent=(old?"Not updating. Last update ":"Live. Updated ")+(a==="just now"?a:a+" ago")}
 async function tick(){try{const d=await(await fetch("data.json?"+Date.now(),{cache:"no-store"})).json();clock(d);runs(d);const {updated,...r}=d,k=JSON.stringify(r.benchmarks.map(({now,...b})=>b));
