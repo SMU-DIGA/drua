@@ -62,7 +62,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .note{font-size:15px;margin-top:12px;color:var(--deep2)}
 .bench{background:var(--soft)}
 #cols{row-gap:0}
-.col{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;background:var(--bg);border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px #1a103a4d;overflow:hidden}
+.col{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;background:var(--bg);border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px #1a103a4d;overflow:hidden}
 .col>*{padding-inline:26px}
 .top{padding-top:24px}.top .row{flex-wrap:nowrap;align-items:center}.top h3{font-size:23px;font-stretch:108%;letter-spacing:-.01em}
 .logo{display:flex;align-items:center;width:fit-content;height:52px;border-radius:12px}
@@ -76,6 +76,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .plot svg{display:block;width:100%;max-width:460px;height:auto;overflow:visible;margin-top:16px}
 .plot text{font-size:12px;fill:var(--ink2)}
 .plot text.end{fill:var(--ink);font-weight:650;font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.plot .ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 2;opacity:.75}.plot .reft{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .legend{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--ink2);margin-top:8px}
 .key{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
 .verdict{padding-block:16px 24px;font-size:15px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
@@ -113,7 +114,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .proof li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px;margin-top:10px}
 .proof li span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600}
 .proof .bar{grid-column:1/-1;margin-top:6px;background:var(--field)}
-.proof .was i{background:var(--past)}
+.gap a{color:var(--s1);white-space:nowrap}.gap .was i,.proof .was i{background:var(--past)}
 .proof .small{margin-top:10px}
 .pick{display:flex;flex-direction:column;gap:4px;align-self:start}
 .pick button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 16px;border-radius:12px;transition:background .15s}
@@ -196,6 +197,9 @@ since:t=>`This step started ${t} ago`,usual:m=>`, usually takes ${m} min`,runs:(
 idle:"Waiting",idleWhy:"Round 1 is finished. If the new way of practising works on RoboCasa, round 2 starts here too.",idlePaused:"This experiment is paused.",
 practice:"Practice so far",skill:{pick:"Pick and place",open:"Open and close",turn:"Turn and press",carry:"Move still things",catch:"Handle moving things",operate:"Work valves and buttons",compose:"Multi-step tasks"},thisGen:"practising now",
 otherWords:"Average of the three, asked in other words",skillNote:"Round 2 trains these basics one at a time. Scores are on similar tasks it has not practised. Multi-step tasks start once every skill reaches 50%.",bands:["Tasks with full score","Tasks with part of the score","Tasks at zero"],bandNote:(n,m)=>`The ${n} tasks it has practised. Their average is ${m} of 100.`,
+ref:{agent:(v,n)=>`Best agent${n==="RoboCasa"?", multi-step":""}: ${v}`,model:(v,n)=>`Best VLA or WAM${n==="RoboCasa"?", multi-step":""}: ${v}`},refKey:n=>n==="RoboCasa"?"Best published, multi-step":"Best published",kind:{agent:"agent",model:"VLA or WAM",us:"no model at run time"},board:"Leaderboard",
+gap:{robocasa:"Gap to the best, multi-step tasks",robodojo:"Gap to the best, unseen tasks",ruabench:"Gap to the best"},
+gapNote:{robocasa:"The same 16 tasks, but DRUA is tested in other kitchens. The leaderboard has no score for our 20 single-step tasks.",robodojo:"The same 14 tasks. DRUA runs on our port of the simulator.",ruabench:"Single arm, with the world paused while the robot thinks. The leaderboard covers all 42 tasks, DRUA is tested on 12 of them, on our port."},
 feed:"Latest steps",ago:t=>`${t} ago`,genShort:(r,g)=>(r===2?"Round 2, gen ":"Generation ")+g,ev:{try:e=>`Practised in the simulator: ${e.ok} of ${e.runs} runs solved`,written:"Finished writing the new version",check:e=>`${e.kept?"New version kept":"New version dropped"}: practised tasks ${e.practised_old} to ${e.practised_new}, tasks it had not practised ${e.old} to ${e.new}`+(e.other_words?`, same requests in other words ${e.other_words[0]} to ${e.other_words[1]}`:""),method:"Improved its own notes and tools",begin:"Round 2 started: a few basic skills first, then combinations",base:e=>`Starting point measured: ${e.score} of 100 on tasks kept back from practice`,test:(a,b)=>`Unseen tasks: ${a}`+(b?` (before: ${b})`:" (starting point)")},short:{atomic_unseen:"single-step ",composite_unseen:"multi-step "},
 h2Learned:"What makes code carry over",pLearned:"The policy is code, so we can open every version, see what changed, and measure what that change did on tasks it had not practised.",
 learnedNote:"As of 28 December 2026. Each finding comes from a single run or comparison. Treat them as leads we are testing, not as proven rules.",
@@ -211,7 +215,7 @@ filmNote:"These are unseen tasks, but not typical ones. We picked three RoboCasa
 quote:s=>`“${s}”`,gen:g=>`Generation ${g}`,solved:"✓ solved",failed:n=>"✗ not solved"+(n?`, ${n} points`:""),play:(t,g,ok)=>`Play or pause: ${t}, generation ${g}, ${ok?"solved":"not solved"}`,
 round:n=>`round ${n}`,h2Detail:"Every task, every generation",pDetail:"Scores are out of 100, on official tasks the agent has never been given. It never sees these results.",tries:n=>n===1?"1 try per task":`${n} tries per task`,noScore:n=>`No score yet on ${n} tasks: `,genCol:"Unseen, by generation",sep:", ",end:".",
 h2Limits:"Before you quote these numbers",pLimits:"These limits apply to everything above.",
-limits:[["One run each","Each round was run once. The control experiments that would show whether self-revision is what helps have not been run."],["Not leaderboard scores","RoboDojo and RUABench run on our port to Isaac Sim 6.1, not the official 5.1. Their scores cannot be compared with the official leaderboards."],["RoboDojo is a test set here","The agent practises on object placements we generate. The official scenes are used only for unseen tasks, and we do not enter the leaderboard."],["What the robot code gets","It reads depth images and camera calibration. In RoboDojo and RUABench, the simulation waits while the code computes."],["Different kinds of score","RoboCasa counts full successes. RoboDojo and RUABench give partial credit."],["What unseen means","The agent never gets these tasks, their scenes or their scores. It does invent exercises of its own, and some resemble a test task, such as closing a cabinet."]],
+limits:[["One run each","Each round was run once. The control experiments that would show whether self-revision is what helps have not been run."],["Not leaderboard scores","RoboDojo and RUABench run on our port to Isaac Sim 6.1, not the official 5.1. Our runs are also fewer. The best published results in the charts show how large the gap is. They are not a ranking."],["What the others use","Agents call a large language model while the robot works. VLA and WAM models are trained on robot demonstrations. DRUA uses neither when it runs: it is plain Python code."],["RoboDojo is a test set here","The agent practises on object placements we generate. The official scenes are used only for unseen tasks, and we do not enter the leaderboard."],["What the robot code gets","It reads depth images and camera calibration. In RoboDojo and RUABench, the simulation waits while the code computes."],["Different kinds of score","RoboCasa counts full successes. RoboDojo and RUABench give partial credit."],["What unseen means","The agent never gets these tasks, their scenes or their scores. It does invent exercises of its own, and some resemble a test task, such as closing a cabinet."]],
 foot:"Delegative Robot-Use Agents. The source code is not public yet. Benchmark logos belong to their projects.",repo:"This page on GitHub",
 live:a=>a?`Live. Updated ${a} ago`:"Live. Updated just now",stale:a=>`Not updating. Last update ${a} ago`,min:m=>`${m} min`,hour:(h,m)=>`${h} h ${m} min`,day:n=>`${n} days`,fail:"Could not load the results. Reload to try again."};
 const ZH={other:"English",navResults:"成绩",navLearned:"学到了什么",navFilms:"视频",navDetail:"每个任务",navLimits:"注意事项",
@@ -233,6 +237,9 @@ since:t=>`这一步开始于 ${t}前`,usual:m=>`，通常要 ${m} 分钟`,runs:(
 idle:"等待中",idleWhy:"第一轮已经跑完。如果新的练法在 RoboCasa 上有效，这里也会开始第二轮。",idlePaused:"这个实验已暂停。",
 practice:"练得怎么样",skill:{pick:"拿起和放下",open:"打开和关上",turn:"转动和按压",carry:"搬放静止的东西",catch:"处理移动的东西",operate:"操作阀门和按钮",compose:"多步任务"},thisGen:"正在练",
 otherWords:"三项平均，换一种说法",skillNote:"第二轮一次只练一个基本技能，分数是在没练过的同类任务上测的。每个技能都到 50% 之后，才开始练多步任务。",bands:["满分的任务","拿到部分分的任务","零分的任务"],bandNote:(n,m)=>`一共练过 ${n} 个任务，平均 ${m} 分。`,
+ref:{agent:(v,n)=>`最好的 agent${n==="RoboCasa"?"，多步任务":""}：${v}`,model:(v,n)=>`最好的 VLA/WAM${n==="RoboCasa"?"，多步任务":""}：${v}`},refKey:n=>n==="RoboCasa"?"目前最好成绩，多步任务":"目前最好成绩",kind:{agent:"agent",model:"VLA/WAM",us:"运行时不用模型"},board:"官方榜单",
+gap:{robocasa:"和最好成绩的差距，多步任务",robodojo:"和最好成绩的差距，没见过的任务",ruabench:"和最好成绩的差距"},
+gapNote:{robocasa:"任务是同样的 16 个，但 DRUA 在另一批厨房里测。我们那 20 个单步任务，官方榜单没有成绩。",robodojo:"同样的 14 个任务。DRUA 跑在我们移植的仿真器上。",ruabench:"单臂，机器人思考时世界暂停。榜单是全部 42 个任务的平均，DRUA 只测了其中 12 个，而且跑在我们移植的仿真器上。"},
 feed:"最近的动态",ago:t=>`${t}前`,genShort:(r,g)=>(r===2?"第二轮 ":"")+`第 ${g} 代`,ev:{try:e=>`在模拟器里练习：${e.runs} 次里成功 ${e.ok} 次`,written:"新版本写完了",check:e=>`${e.kept?"新版本保留":"新版本放弃"}：练过的任务从 ${e.practised_old} 到 ${e.practised_new}，没练过的任务从 ${e.old} 到 ${e.new}`+(e.other_words?`，换种说法从 ${e.other_words[0]} 到 ${e.other_words[1]}`:""),method:"改进了自己的笔记和工具",begin:"第二轮开始：先练几个基本技能，再练组合",base:e=>`测完起点：留着不练的同类任务平均 ${e.score} 分（满分 100）`,test:(a,b)=>`没见过的任务：${a}`+(b?`（上一代：${b}）`:"（起点）")},short:{atomic_unseen:"单步 ",composite_unseen:"多步 "},
 h2Learned:"什么样的代码更能泛化",pLearned:"policy 是代码，所以每个版本都能打开看：改了哪里，这个改动在没练过的任务上带来了什么，都能测出来。",
 learnedNote:"截至 2026 年 12 月 28 日。每一条都只来自一轮实验或一次对比，是我们正在验证的线索，还不是定论。",
@@ -248,7 +255,7 @@ filmNote:"这些都是 agent 没见过的任务，但不代表平均水平。Rob
 quote:s=>`“${s}”`,gen:g=>`第 ${g} 代`,solved:"✓ 完成",failed:n=>"✗ 没完成"+(n?`，${n} 分`:""),play:(t,g,ok)=>`播放或暂停：${t}，第 ${g} 代，${ok?"完成":"没完成"}`,
 round:n=>["","第一轮","第二轮"][n],h2Detail:"每个任务，每一代",pDetail:"满分 100，都是从没给过 agent 的官方任务。它看不到这些成绩。任务名保留官方英文。",tries:n=>`每个任务试 ${n} 次`,noScore:n=>`还有 ${n} 个任务没有得分：`,genCol:"没见过，按代",sep:"、",end:"。",
 h2Limits:"引用这些数字之前",pLimits:"下面几点适用于本页所有成绩。",
-limits:[["每一轮只跑了一次","还没有做对照实验，所以不能说明是“自己改进方法”起了作用。"],["不是榜单成绩","RoboDojo 和 RUABench 跑在我们移植的 Isaac Sim 6.1 上，官方用的是 5.1，得分不能和官方榜单比较。"],["RoboDojo 只当测试集用","Agent 练习用的是我们自己生成的物体摆放，官方场景只用来测没见过的任务。我们不提交榜单。"],["机器人代码能用什么","它能读取深度图像和相机参数。在 RoboDojo 和 RUABench 里，代码计算时仿真会暂停等待。"],["计分方式不同","RoboCasa 只算完全成功。RoboDojo 和 RUABench 完成一部分也有分。"],["“没见过”是什么意思","我们从不给 agent 这些任务、场景和成绩。但它会自己出题练习，其中有些和考题相似，比如关橱柜门。"]],
+limits:[["每一轮只跑了一次","还没有做对照实验，所以不能说明是“自己改进方法”起了作用。"],["不是榜单成绩","RoboDojo 和 RUABench 跑在我们移植的 Isaac Sim 6.1 上，官方用的是 5.1，测的次数也更少。图上标的最好成绩只用来看差距有多大，不是排名。"],["别的方法用了什么","Agent 在机器人干活时会一直调用大语言模型，VLA 和 WAM 是用机器人示范数据训练出来的模型。DRUA 运行时两样都不用，只是普通的 Python 代码。"],["RoboDojo 只当测试集用","Agent 练习用的是我们自己生成的物体摆放，官方场景只用来测没见过的任务。我们不提交榜单。"],["机器人代码能用什么","它能读取深度图像和相机参数。在 RoboDojo 和 RUABench 里，代码计算时仿真会暂停等待。"],["计分方式不同","RoboCasa 只算完全成功。RoboDojo 和 RUABench 完成一部分也有分。"],["“没见过”是什么意思","我们从不给 agent 这些任务、场景和成绩。但它会自己出题练习，其中有些和考题相似，比如关橱柜门。"]],
 foot:"Delegative Robot-Use Agents。源代码暂未公开。各 benchmark 的 logo 归其项目所有。",repo:"本页的 GitHub 仓库",
 live:a=>a?`直播中，${a}前更新`:"直播中，刚刚更新",stale:a=>`已停止更新，上次更新在 ${a}前`,min:m=>`${m} 分钟`,hour:(h,m)=>`${h} 小时 ${m} 分钟`,day:n=>`${n} 天`,fail:"成绩没有加载出来，请刷新重试。"};
 const SAY={OpenDishwasher:"打开洗碗机的门。",PickPlaceCounterToSink:"把台面上的青柠放进水槽。",TurnOnBlender:"按电源键打开搅拌机。",OpenOven:"打开烤箱的门。","W-CUP-RESCUE-01":"按到达顺序救下两个移动的杯子，再按同样的顺序用杯柄挂到不同的挂钩上。"};
@@ -269,17 +276,19 @@ const keyline=s=>el("span",{class:"key",style:`background:${s.dash?`repeating-li
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm&&!e.target.dataset.held?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});
 const arm=b=>{const v=b.querySelector("video");v.muted=true;b.onclick=()=>{const p=v.paused;v.dataset.held=p?"":"1";p?v.play().catch(()=>{}):v.pause()};io.observe(v);return b};
 
-function plot(name,S,pc){const all=S.flatMap(s=>s.pts),xm=Math.max(5,...all.map(p=>p[0])),step=Math.ceil(xm/8),W=330,H=196,L=30,R=36,TP=10,B=36,
-    top=Math.max(...all.map(p=>p[2]?p[2][1]:p[1])),ym=[20,40,60,80,100].find(v=>v>=top)||100,x=v=>L+(W-L-R)*v/xm,y=v=>TP+(H-TP-B)*(1-v/ym);
+function plot(name,S,pc,refs=[]){const all=S.flatMap(s=>s.pts),xm=Math.max(5,...all.map(p=>p[0])),step=Math.ceil(xm/8),W=330,H=refs.length?232:196,L=30,R=36,TP=10,B=36,
+    top=Math.max(...all.map(p=>p[2]?p[2][1]:p[1])),ym=refs.length?100:[20,40,60,80,100].find(v=>v>=top)||100,x=v=>L+(W-L-R)*v/xm,y=v=>TP+(H-TP-B)*(1-v/ym);
   const g=sv("svg",{viewBox:`0 0 ${W} ${H}`,role:"img",tabindex:0,"aria-label":T.svg(name,pc)});
   for(let v=0;v<=ym;v+=ym/4)g.append(sv("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)"}),sv("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},v));
   for(let v=0;v<=xm;v+=step)g.append(sv("text",{x:x(v),y:H-B+17,"text-anchor":"middle"},v));
   g.append(sv("text",{x:(L+W-R)/2,y:H-3,"text-anchor":"middle"},T.axis));
+  for(const [k,v] of refs)g.append(sv("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),class:"ref"}));
   const m=S[0].pts;if(m.length>1)g.append(sv("path",{d:"M"+m.map(p=>x(p[0])+","+y(p[2][1])).join("L")+"L"+[...m].reverse().map(p=>x(p[0])+","+y(p[2][0])).join("L")+"Z",fill:S[0].col,opacity:.1}));
   const ends=[];
   for(const s of [...S].reverse()){g.append(sv("path",{d:"M"+s.pts.map(p=>x(p[0])+","+y(p[1])).join("L"),fill:"none",stroke:s.col,"stroke-width":s===S[0]?2.5:2,"stroke-dasharray":s.dash||"none","stroke-linejoin":"round","stroke-linecap":"round"}));
     s.pts.forEach(p=>g.append(sv("circle",{cx:x(p[0]),cy:y(p[1]),r:s===S[0]?4:3.2,fill:"var(--bg)",stroke:s.col,"stroke-width":2})))}
   for(const s of S){const p=s.pts.at(-1),yy=y(p[1]);if(!ends.some(e=>Math.abs(e[1]-yy)<13&&Math.abs(e[0]-p[0])<1)){ends.push([p[0],yy]);g.append(sv("text",{x:x(p[0])+9,y:yy+4,class:"end"},p[1]))}}
+  for(const [k,v] of refs)g.append(sv("text",{x:L+5,y:y(v)-5,class:"reft"},T.ref[k](v,name)));
   const hair=sv("line",{y1:TP,y2:H-B,stroke:"var(--ink2)",visibility:"hidden"});g.append(hair);
   let at=Math.max(...m.map(p=>p[0]));const last=Math.max(...all.map(p=>p[0])),show=(v,cx,cy)=>{at=v;hair.setAttribute("x1",x(v));hair.setAttribute("x2",x(v));hair.setAttribute("visibility","visible");
     $("tip").replaceChildren(el("div",{class:"small"},T.gen(v)),...S.flatMap(s=>{const p=s.pts.find(p=>p[0]===v);return p?[el("div",{},keyline(s),el("b",{},p[1]+pc),` ${s.name}`+(p[2]?` (${p[2][0]} ${T.to} ${p[2][1]})`:""))]:[]}));
@@ -289,7 +298,7 @@ function plot(name,S,pc){const all=S.flatMap(s=>s.pts),xm=Math.max(5,...all.map(
   g.addEventListener("pointerleave",hide);g.addEventListener("blur",hide);
   const key=()=>{const r=g.getBoundingClientRect();show(at,r.left+x(at)/W*r.width,r.top+40)};g.addEventListener("focus",key);
   g.addEventListener("keydown",e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){at=Math.max(0,Math.min(last,at+k));key();e.preventDefault()}});
-  return el("div",{class:"plot"},g,el("div",{class:"legend"},...S.map(s=>el("span",{},keyline(s),s.name))))}
+  return el("div",{class:"plot"},g,el("div",{class:"legend"},...S.map(s=>el("span",{},keyline(s),s.name)),refs.length?el("span",{},keyline({col:"var(--ink2)",dash:1}),T.refKey(name)):null))}
 
 const meter=(name,v,text,tag)=>el("li",{},el("span",{},name,tag?el("span",{class:"small"},` · ${tag}`):null),el("span",{},text),el("div",{class:"bar","aria-hidden":"true"},el("i",{style:`width:${v}%`})));
 
@@ -306,14 +315,21 @@ function practice(cur){const g=cur.gens.at(-1),pc=pct(cur);
   const t=Object.values(g.seen_tasks),n=t.length,c=[t.filter(v=>v>=99.5).length,0,t.filter(v=>v===0).length];c[1]=n-c[0]-c[2];
   return el("div",{class:"how"},el("b",{},T.practice),el("ol",{},...T.bands.map((l,i)=>meter(l,100*c[i]/n,String(c[i])))),el("p",{class:"small"},T.bandNote(n,g.seen+pc)))}
 
+// The best published results, read from the official leaderboards on 2026-12-28. RoboDojo: averaged over the test tasks we share.
+const SOTA={robocasa:{key:"composite_unseen",url:"https://robocasa.ai/leaderboard.html",best:[["agent","TermiAgent-RSI",93.3],["model","Xiaomi-Robotics-2",44.8]]},
+  robodojo:{key:"unseen_tasks",skip:"solve_equation",url:"https://robodojo-benchmark.com/leaderboard",best:[["agent","Galbot-RUA",94.6],["model","PhysBrain-1.5-VLA-3B",65.1]]},
+  ruabench:{key:"unseen_tasks",url:"https://ruabench.github.io/leaderboard/",best:[["agent","GPT-6.3 Astra",54.7],["model","π0.5",17.2]]}};
+function gap(b,g,pc){const r=SOTA[b.id],s=g.sets[r.key],t=Object.values(s.tasks),v=r.skip?Math.round(10*(s.mean*t.length-s.tasks[r.skip])/(t.length-1))/10:s.mean,row=(n,v,tag,us)=>{const m=meter(n,v,v+pc,tag);if(!us)m.classList.add("was");return m};
+  return el("div",{class:"how gap"},el("b",{},T.gap[b.id]),el("ol",{},...r.best.map(([k,n,v])=>row(n,v,T.kind[k])),row("DRUA",v,T.kind.us,1)),el("p",{class:"small"},T.gapNote[b.id]," ",el("a",{href:r.url},T.board)))}
+
 function col(b,r2,a){const cur=r2||b,n=cur.now,k0=b.sets[0].key,pc=pct(b),last=b.gens.at(-1),run=n.state==="running";
   const [logo,site,w,h]=LOGO[b.id],head=el("div",{class:"top"},el("h3",{},el("a",{class:"logo",href:site},el("img",{src:logo,alt:b.name,width:w,height:h}))),el("div",{},el("span",{class:"chip"+(run?" on":"")},el("span",{class:"dot"}),n.state==="finished"?T.chipEnd:run?T.chip(r2?2:1,n.gen):T.paused)),el("p",{class:"small"},T.about[b.id]));
-  if(!last)return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},"–"),el("p",{class:"of"},T.none)),el("div",{},el("div",{class:"empty"},T.empty)),el("div"),now(b,cur,a),practice(cur));
+  if(!last)return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},"–"),el("p",{class:"of"},T.none)),el("div",{},el("div",{class:"empty"},T.empty)),el("div"),el("div"),now(b,cur,a),practice(cur));
   const line=(x,name,color)=>({name,col:color,pts:x.gens.map(g=>[g.gen,g.sets[k0].mean,g.sets[k0].ci])}),src=cur.gens.length?cur:b,seen=src.gens.filter(g=>g.seen!=null).map(g=>[g.gen,g.seen]),
     S=r2?.gens.length?[line(r2,T.line.r2,"var(--s1)"),line(b,T.line.r1,"var(--s3)")]:[line(b,T.line.unseen,"var(--s1)")];
   if(seen.length)S.push({name:T.line.seen,col:SEEN,pts:seen,dash:"5 5"});
   const best=r2?.gens.length&&r2.gens.at(-1).sets[k0].mean>last.sets[k0].mean?r2:b,z=best.gens.at(-1),f=best.gens[0],q=z.gain,v=z.sets[k0].mean,o=best.gens.length>1?f.sets[k0].mean:null,rn=r2?(best===r2?2:1):0,k1=b.sets[1]?.key,rt=best===b&&b.retest?.sets[k0];
-  return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},v+pc),el("p",{class:"of"},(o!=null&&v<=o&&T.ofFlat||T.of)(pc,k0,o,rn))),plot(b.name,S,pc),
+  return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},v+pc),el("p",{class:"of"},(o!=null&&v<=o&&T.ofFlat||T.of)(pc,k0,o,rn))),plot(b.name,S,pc,SOTA[b.id].best.map(x=>[x[0],x[2]])),gap(b,z,pc),
     el("p",{class:"verdict"},q?el("b",{},q.ci[0]>0?T.better:q.ci[1]<0?T.worse:T.flat):null,(q?T.gain(signed(q.mean),signed(q.ci[0]),signed(q.ci[1]),pc):"")+(rt?T.retest(b.retest.episodes,rt.first,rt.last):"")+(k1?T.multi(f.sets[k1].mean,z.sets[k1].mean):"")),now(b,cur,a),practice(src))}
 
 function cols(d){const R=id=>(d.round2||[]).find(b=>b.id===id),by=id=>d.benchmarks.find(b=>b.id===id),V=(o,b)=>Object.entries(o).map(([k,v])=>(T.short[k]||"")+v+pct(b)).join(T.sep);
