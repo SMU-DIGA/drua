@@ -18,7 +18,7 @@ html{scroll-padding-top:70px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
 :lang(zh) body,html[lang^=zh] body{line-height:1.7}
-.band{padding:clamp(48px,5.4vw,80px) max(5vw,18px)}
+.band{padding:clamp(40px,4.4vw,64px) max(5vw,18px)}
 .in{max-width:1240px;margin:0 auto}
 h1,h2,.big{font-stretch:112%;letter-spacing:-.025em;font-weight:650;margin:0}
 h1{font-size:clamp(28px,min(8.9vw,60px),60px);line-height:1.06}h1 span{display:block;white-space:nowrap}
@@ -60,72 +60,46 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .pair span{padding:11px 14px 13px;font-size:15px;line-height:1.4}
 .pair b{display:block;font-size:18px}
 .note{font-size:15px;margin-top:12px;color:var(--deep2)}
-.now{background:var(--deep);padding-block:clamp(28px,3vw,42px)}
-.board{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(4,minmax(0,1fr))}
-.board .st{padding:0 22px 18px 0}.board .st p{font-size:14px;line-height:1.45;color:var(--deep2);margin-top:3px}
-.board .st b{font-size:16px;font-weight:600}
-.who,.cell{border-top:1px solid var(--hair);padding:17px 0 15px}
-.who h3{font-size:18px}
-.who span{font-size:13px;color:var(--deep2)}
-.gens{display:inline-flex;gap:3px;margin-right:9px;vertical-align:middle}
-.gens i{width:14px;height:4px;border-radius:2px;background:var(--rail)}
-.gens .y{background:var(--s1);opacity:.5}.gens .c{background:var(--s1)}
-.now{--rail:color-mix(in srgb,var(--s1) 20%,var(--deep))}
-.cell{position:relative}
-.cell::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--rail)}
-.cell.past::before{background:color-mix(in srgb,var(--s1) 55%,var(--deep))}
-.cell.cur::before{background:linear-gradient(90deg,var(--s1),var(--rail) 70%)}
-.cell.last::before{right:auto;width:0}
-.node{position:relative;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--deep);box-shadow:inset 0 0 0 2px var(--rail),0 0 0 5px var(--deep)}
-.node svg{width:12px;height:12px;fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.past .node{background:color-mix(in srgb,var(--s1) 62%,var(--deep));box-shadow:0 0 0 5px var(--deep)}
-.cur .node{box-shadow:inset 0 0 0 2px var(--s1),0 0 0 5px var(--deep)}
-.cur .node::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--s1)}
-@media (prefers-reduced-motion:no-preference){.cur .node::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--s1);animation:ping 2.4s ease-out infinite}}
-@keyframes ping{from{opacity:.55;transform:scale(1)}70%,to{opacity:0;transform:scale(1.75)}}
-.cell p{font-size:13px;line-height:1.3;margin-top:9px;color:var(--deep2);min-height:1.3em}
-.cur p{color:var(--ink);font-weight:600}
-.act{display:flex;flex-direction:column;background:var(--bg);border-radius:16px;box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px #1a103a4d;padding:24px 26px 26px}
-#acts{grid-column:span 2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,44px);align-items:start}
-.act .is{font-size:19px;line-height:1.4;font-weight:600;margin-top:18px;text-wrap:pretty}
-.act .is~.small{margin-top:6px}
-.bar{height:8px;border-radius:4px;background:var(--field);overflow:hidden;margin:16px 0 6px}.bar i{display:block;height:100%;border-radius:4px;background:var(--s1)}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.nums b{display:block;font-size:24px;line-height:1.15;font-stretch:112%;font-weight:650;font-variant-numeric:tabular-nums}
-.recent{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.recent li{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:12px;align-items:center;font-size:15px;padding:4px 0}
-.recent li span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:14px}
-.ticks{display:flex;gap:3px}.ticks i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--past)}.ticks .y{background:var(--s1);box-shadow:none}
-.recent .small{margin-bottom:6px}.recent .rest{margin-top:8px}
-.log{margin-top:18px}
-.log li{position:relative;padding:0 0 18px 24px;font-size:15px;line-height:1.5}
-.log li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--past)}
-.log .key1::before{background:var(--s1);box-shadow:none}
-.log li:not(:last-child)::after{content:"";position:absolute;left:4px;top:22px;bottom:-1px;width:1px;background:var(--deepline)}
-.log li p{color:var(--ink2);margin-top:1px}
-.results{background:var(--soft)}
-#charts{grid-template-rows:repeat(5,auto)}
-.panel{background:var(--bg);border-radius:16px;box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px #1a103a4d;padding:26px 26px 28px;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;margin-bottom:0}
-.big{font-size:clamp(44px,4.6vw,62px);line-height:1;margin:18px 0 8px;font-variant-numeric:tabular-nums}
-.of{font-size:15px;color:var(--ink2);line-height:1.45}
-.plot svg{display:block;width:100%;max-width:460px;height:auto;overflow:visible;margin-top:18px}
+.bench{background:var(--soft)}
+#cols{row-gap:0}
+.col{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;background:var(--bg);border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px #1a103a4d;overflow:hidden}
+.col>*{padding-inline:26px}
+.top{padding-top:24px}.top .row{flex-wrap:nowrap;align-items:center}.top h3{font-size:23px;font-stretch:108%;letter-spacing:-.01em}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:1;white-space:nowrap;padding:7px 11px;border-radius:99px;background:var(--field);color:var(--deep2)}
+.chip .dot{width:8px;height:8px}
+.big{font-size:clamp(46px,4.8vw,64px);line-height:1;margin:20px 0 8px;font-variant-numeric:tabular-nums}
+.of{font-size:15px;color:var(--ink2);line-height:1.45;text-wrap:pretty}
+.plot svg{display:block;width:100%;max-width:460px;height:auto;overflow:visible;margin-top:16px}
 .plot text{font-size:12px;fill:var(--ink2)}
-.plot text.end{fill:var(--ink);font-weight:650;font-size:13px}
-.legend{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14px;color:var(--ink2);margin-top:12px}
+.plot text.end{fill:var(--ink);font-weight:650;font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--ink2);margin-top:8px}
 .key{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
-.verdict{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.verdict{padding-block:16px 24px;font-size:15px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
 .verdict b{display:block;font-size:18px;color:var(--ink)}
-.of{text-wrap:pretty}.empty{text-wrap:balance;height:100%;min-height:200px;display:grid;place-items:center;text-align:center;background:var(--soft);border-radius:10px;color:var(--ink2);font-size:15px;padding:24px;margin-top:18px}
+.empty{min-height:190px;display:grid;place-items:center;text-align:center;background:var(--soft);border-radius:10px;color:var(--ink2);font-size:15px;padding:24px;margin-top:18px}
+.at{background:var(--field);padding-block:20px 22px}
+.at>b,.how>b{display:block;font-size:14px;font-weight:600;color:var(--deep2)}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px}
+.segs li{font-size:13px;line-height:1.3;color:var(--deep2);padding-top:10px;position:relative}
+.segs li::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:3px;background:color-mix(in srgb,var(--s1) 18%,var(--field))}
+.segs .past::before{background:color-mix(in srgb,var(--s1) 52%,var(--field))}
+.segs .cur::before{background:var(--s1)}.segs .cur{color:var(--ink);font-weight:650}
+@media (prefers-reduced-motion:no-preference){.segs .cur::before{animation:breathe 2.4s ease-in-out infinite}}
+@keyframes breathe{50%{opacity:.45}}
+.is{font-size:18px;line-height:1.4;font-weight:600;margin-top:16px;text-wrap:pretty}
+.at .small{color:var(--deep2);margin-top:5px;line-height:1.5}
+.bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--s1) 18%,var(--field));overflow:hidden;margin-top:14px}.bar i{display:block;height:100%;border-radius:3px;background:var(--s1)}
+.how{padding-block:20px 24px}
+.how li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px;margin-top:12px}
+.how li span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600}
+.how .bar{grid-column:1/-1;margin-top:6px;background:var(--field)}
+.how .small{margin-top:14px;text-wrap:pretty}
 #tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px -8px #1a103a40;padding:10px 13px;font-size:14px;display:none;z-index:9}
-.second .show{align-self:start}
-.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
-.sk:first-child{border:0;padding-top:0}
-.sk h3 span{font-size:13px;font-weight:600;color:var(--s1);margin-left:10px;white-space:nowrap}
-.sk output{font-size:26px;line-height:1;font-weight:650;font-stretch:112%;font-variant-numeric:tabular-nums}
-.track{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--field);margin-top:12px}
-.track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--s1)}
-.track u{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--past)}
-.sk .small:last-child{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;margin-top:7px}
+#feed{margin-top:clamp(18px,3vw,44px);background:var(--bg);border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px #1a103a4d;padding:22px 26px 12px}
+#feed ol{margin-top:10px}
+#feed li{display:grid;grid-template-columns:110px 130px minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+#feed li>span{color:var(--ink2)}#feed .key1>p{font-weight:600}
+#feed time{color:var(--ink2);font-size:14px;white-space:nowrap}
 .pick{display:flex;flex-direction:column;gap:4px;align-self:start}
 .pick button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 16px;border-radius:12px;transition:background .15s}
 .pick button:hover{background:var(--soft)}
@@ -146,7 +120,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .tabs button{border:0;background:none;padding:7px 20px;min-height:40px;cursor:pointer;border-radius:10px;font-size:16px;color:var(--ink2);transition:color .15s}
 .tabs button:hover{color:var(--ink)}
 .tabs [aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--hair),0 2px 6px -2px #1a103a33}
-.heat{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,3vw,44px);align-content:start}
+.heat{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,3vw,44px);align-content:start}
 .heat>h3,.heat>.small{grid-column:1/-1}.heat>.small{margin-top:-26px}
 table{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px}
 th{font-weight:400;text-align:left;padding:3px 6px 3px 0;line-height:1.35}
@@ -154,26 +128,17 @@ thead th{color:var(--ink2)}thead th:first-child{font-weight:650;color:var(--ink)
 td{text-align:center;width:37px;padding:4px 0;border-radius:6px;font-size:13px;font-variant-numeric:tabular-nums}
 .v0{background:var(--soft);color:var(--ink2)}.v1{background:var(--h1);color:var(--ht)}.v2{background:var(--h2);color:var(--ht)}.v3{background:var(--h3);color:var(--ht)}.v4{background:var(--h4);color:var(--h4t);font-weight:650}
 .rest{font-size:14px;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere}.rest b{color:var(--ink);font-weight:600}table+.rest{margin-top:12px}
-#log ol{margin-top:18px}
-#log li{position:relative;padding:0 0 22px 24px;font-size:15px;line-height:1.5}
-#log li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--past)}
-#log li:first-child::before{background:var(--s1);box-shadow:0 0 0 4px color-mix(in srgb,var(--s1) 18%,transparent)}
-#log li:not(:last-child)::after{content:"";position:absolute;left:4px;top:22px;bottom:-1px;width:1px;background:var(--deepline)}
-#log li p{color:var(--ink2);margin-top:3px}
 .fine{background:var(--field)}
 .fine .g3{row-gap:30px}.fine .g3 p{font-size:16px;color:var(--deep2);margin-top:5px;text-wrap:pretty}.fine .head p{color:var(--deep2)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(34px,4vw,56px);padding-top:20px;border-top:1px solid var(--deepline);font-size:15px;color:var(--deep2)}
 .foot a{color:var(--ink)}
-@media (max-width:900px){.second .panel{margin-top:26px}
+@media (max-width:900px){
 nav a{display:none}
-.g3,.head,.stage,.heat{grid-template-columns:minmax(0,1fr)}#feed{margin-top:32px}#acts,.head p,.show,.heat{grid-column:auto}
-#charts{grid-template-rows:none;row-gap:18px}.panel{grid-row:auto;grid-template-rows:none}
-.board{grid-template-columns:repeat(4,minmax(0,1fr))}.board .st,.board .cell p{display:none}
-.who{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px}.board .cell{border:0;padding:8px 0 6px}.cell::before{top:18px}
-.phase{grid-column:1/-1;padding:4px 0 18px;font-size:15px;font-weight:600}
-.show{margin-top:24px}#log{margin-top:34px}}
-@media (min-width:901px){.phase{display:none}}
-@media (max-width:480px){.tabs{display:flex}.tabs button{flex:1;padding:7px 4px;font-size:15px}.takes{gap:10px 8px}.cap{padding:7px 9px;font-size:14px}.panel{padding:20px 18px 22px}}
+.g3,.head,.stage,.heat{grid-template-columns:minmax(0,1fr)}.head p,.show{grid-column:auto}
+#cols{row-gap:18px}.col{grid-row:auto;grid-template-rows:none}
+#feed li{grid-template-columns:minmax(0,1fr) auto}#feed li>span{display:none}#feed li>p{grid-column:1/-1;grid-row:2}
+.show{margin-top:24px}}
+@media (max-width:480px){.tabs{display:flex;flex-wrap:wrap}.tabs button{flex:1;padding:7px 4px;font-size:15px}.takes{gap:10px 8px}.cap{padding:7px 9px;font-size:14px}.col>*{padding-inline:20px}#feed{padding:20px 20px 8px}}
 </style>
 </head>
 <body>
@@ -187,13 +152,10 @@ nav a{display:none}
 <button type="button" class="vid" data-a="heroA2"><video src="hero/g2.mp4" poster="hero/g2.jpg" muted loop playsinline preload="auto"></video><span><b data-t="gen2"></b><span data-t="hero2" style="padding:0"></span></span></button>
 </div><p class="note" data-t="heroNote"></p></div>
 </div></header>
-<section class="band now"><div class="in board" id="board"></div></section>
 <main>
-<section class="band doing" id="doing" hidden><div class="in"><div class="head"><h2 data-t="h2Doing"></h2><p data-t="pDoing"></p></div><div class="g3"><div id="acts"></div><div id="feed"></div></div></div></section>
-<section class="band results" id="results"><div class="in"><div class="head"><h2 data-t="h2Results"></h2><p data-t="pResults"></p></div><div class="g3" id="charts"></div></div></section>
-<section class="band second" id="second" hidden><div class="in"><div class="head"><h2 data-t="h2Second"></h2><p data-t="pSecond"></p></div><div class="g3"><div class="show" id="skills"></div><div id="second-chart"></div></div></div></section>
+<section class="band bench" id="results"><div class="in"><div class="head"><h2 data-t="h2Results"></h2><p data-t="pResults"></p></div><div class="g3" id="cols"></div><div id="feed"></div></div></section>
 <section class="band" id="films" hidden><div class="in"><div class="head"><h2 data-t="h2Films"></h2><p data-t="pFilms"></p></div><div class="g3"><div class="pick" id="pick"></div><div class="show" id="show"></div></div><p class="foot2" data-t="filmNote"></p></div></section>
-<section class="band detail" id="detail"><div class="in"><div class="head"><h2 data-t="h2Detail"></h2><p data-t="pDetail"></p></div><div class="tabs" id="tabs"></div><div class="g3"><div class="heat" id="heat"></div><div id="log"></div></div></div></section>
+<section class="band detail" id="detail"><div class="in"><div class="head"><h2 data-t="h2Detail"></h2><p data-t="pDetail"></p></div><div class="tabs" id="tabs"></div><div class="heat" id="heat"></div></div></section>
 </main>
 <footer class="band fine" id="limits"><div class="in"><div class="head"><h2 data-t="h2Limits"></h2><p data-t="pLimits"></p></div><div class="g3" id="limitlist"></div>
 <div class="foot"><span data-t="foot"></span><a href="https://github.com/SMU-DIGA/drua" data-t="repo"></a></div></div></footer>
@@ -204,28 +166,25 @@ lede:"The agent does not drive the robot. It writes the code that does. Claude C
 gen0:"Generation 0",gen2:"Generation 2",hero0:"Opens it in 1 of 5 tries",hero2:"Opens it in 4 of 5 tries",heroA0:"Play or pause: generation 0 fails to open the dishwasher",heroA2:"Play or pause: generation 2 opens the dishwasher",
 heroNote:"“Open the dishwasher door.” The agent never practised this task. It is our clearest gain, not a typical one: the averages are below.",
 steps:[["Write code","Practises new tasks and edits the robot code"],["Check it","Keeps the new code only if it scores at least as well"],["Improve its method","Rewrites its own notes and tools for next time"],["Test on unseen tasks","Frozen code, no language model"]],
-nowTitle:"Right now",nowSub:"One generation is one pass through these four steps.",genOf:(a,b)=>`Generation ${a} of ${b}`,skip:"from generation 1",paused:"Paused",stepDone:"Done",done:"Finished",openGen:n=>`Round 2, generation ${n}`,waits:"Round 1 finished",round:n=>`round ${n}`,sub1:a=>`${a}. Round 1`,
-h2Second:"Round 2: basics first",pSecond:"In round 1 the agent practised a mix of tasks. On RoboCasa it now practises one basic skill per generation, and starts on multi-step tasks only when every skill works half the time. It runs for as long as the scores rise. If this works, RUABench and RoboDojo get a second round too. The bars show success on tasks of each kind that it has not practised.",
-skill:{pick:["Pick and place","Take an object from one place to another"],open:["Open and close","Doors, drawers, lids and racks"],turn:["Turn and press","Knobs, taps and buttons"],compose:["Multi-step tasks","Several skills in a row"]},practising:"This generation",was:n=>`${n}% at the start`,goal:"The mark is at 50%",
-secondName:"Unseen tasks, round 2",secondSub:n=>`Same test as round 1, which ended at ${n}%`,axisGen:"generation",tipGen:g=>`Generation ${g}`,
-retest:(n,a,z,g,l,h)=>` Tested again on ${n} new scenes per task, the first and last versions scored ${a}% and ${z}% (${g} points, interval ${l} to ${h}).`,didSkill:s=>`Practised one skill: ${s}.`,
-h2Doing:"What it is doing now",pDoing:"A snapshot taken at the last update, about every six minutes. Tries are practice runs in the simulator, so failing is part of the work.",
-actHead:(r,g,step)=>`${r===2?"Round 2, generation":"Generation"} ${g} · ${step}`,
-doing:{try:(ts,n)=>`Trying ${ts.length===1?words(ts[0]):ts.length+" tasks"} in the simulator, ${n} ${n===1?"time":"times"} each`,script:"Running its own analysis script",edit:"Editing code or notes",look:"Reading code, images and past results",think:"Thinking about the next change"},
-part:{new:"Testing the new version",old:"Testing the previous version on the same scenes"},testing:"Testing the frozen code on tasks it has never seen",method:"Rewriting its notes and tools for the next generation",
-goalSkill:s=>`Skill of this generation: ${s}.`,since:t=>`This step started ${t} ago.`,usual:m=>` It usually takes about ${m} min.`,runs:(a,b)=>`${a} of ${b} runs done`,cTries:"tries",cScripts:"scripts run",cEdits:"edits",lastTry:"Latest try of each practised task",more:n=>`and ${n} more, none solved in the latest try`,
-short:{atomic_unseen:"single-step ",composite_unseen:"multi-step "},feed:"Latest steps",ago:t=>`${t} ago`,ev:{try:(n,k,m)=>`Tried ${n} ${n===1?"task":"tasks"}: ${k} of ${m} runs solved`,written:"Finished writing the new version",check:e=>`${e.kept?"New version kept":"New version dropped"}. Practised tasks: ${e.practised_old} to ${e.practised_new}. Similar tasks it has not practised: ${e.old} to ${e.new}`,method:"Improved its notes and tools",test:(a,b)=>`Tested on unseen tasks: ${a}. Before: ${b}`},
-h2Results:"Does practice carry over?",pResults:"Purple is what matters: tasks the agent has never practised. The dashed grey line shows tasks it has practised. The shaded band is a 95% interval over tasks.",
+seg:["Write","Check","Improve","Test"],
+chip:(r,g)=>(r===2?"Round 2, gen ":"Generation ")+g,chipEnd:"Round 1 finished",paused:"Paused",
+h2Results:"Three benchmarks, live",pResults:"The purple line is what matters: tasks the agent has never practised. Each generation writes code, checks it, improves its own method, then tests the frozen code on those unseen tasks.",
 about:{robocasa:"Kitchen tasks with a mobile arm",ruabench:"Things that move on their own: conveyors, turntables, liquids",robodojo:"Table-top tasks with two arms"},
-set:{atomic_unseen:"Unseen, single-step",composite_unseen:"Unseen, multi-step",unseen_tasks:"Unseen"},practised:"Practised tasks",nTasks:(s,n)=>`${s} (${n} tasks)`,
-of:(pc,k,first)=>(pc?"of tries succeed on ":"of 100 points on ")+(k==="atomic_unseen"?"unseen single-step tasks":"unseen tasks")+(first==null?"":`. It was ${first}${pc} at the start`)+".",none:"No result yet.",empty:"The first score appears here when the first test ends.",
-axis:"tasks practised",svg:(b,pc)=>`${b}: ${pc?"success rate":"mean score"} by number of tasks practised. Use the arrow keys to read values.`,tip:(g,n)=>`Generation ${g}, ${n} tasks practised`,to:"to",
-better:"Better than the first version",worse:"Worse than the first version",flat:"No clear gain yet",start:"This is the starting point, before any practice.",gain:(m,a,b,pc)=>`Unseen tasks: ${m} points ${pc?"of success rate":"of score"} since generation 0 (95% interval ${a} to ${b}).`,
+set:{atomic_unseen:"Unseen, single-step",composite_unseen:"Unseen, multi-step",unseen_tasks:"Unseen"},line:{unseen:"Unseen tasks",r1:"Unseen, round 1",r2:"Unseen, round 2",seen:"Practised tasks"},
+of:(pc,k,first,r)=>(pc?"of tries succeed on ":"of 100 points on ")+(k==="atomic_unseen"?"unseen single-step tasks":"unseen tasks")+(r?` in round ${r}`:"")+(first==null?"":`, up from ${first}${pc}`)+".",ofFlat:(pc,k,first,r)=>(pc?"of tries succeed on ":"of 100 points on ")+(k==="atomic_unseen"?"unseen single-step tasks":"unseen tasks")+(r?` in round ${r}`:"")+`. It was ${first}${pc} at the start.`,none:"No result yet.",empty:"The first score appears here when the first test ends.",
+axis:"generation",svg:(b,pc)=>`${b}: ${pc?"success rate":"mean score"} by generation. Use the arrow keys to read values.`,to:"to",
+better:"Better than the first version",worse:"Worse than the first version",flat:"No clear gain yet",gain:(m,a,b,pc)=>`${m} points since generation 0 (95% interval ${a} to ${b}).`,retest:(n,a,z)=>` On ${n} new scenes per task: ${a}% to ${z}%.`,multi:(a,z)=>` Multi-step tasks: ${a}% to ${z}%.`,
+now:"Right now",doing:{try:(ts,n)=>`Trying ${ts.length===1?words(ts[0]):ts.length+" tasks"} in the simulator, ${n} ${n===1?"time":"times"} each`,script:"Running its own analysis script",edit:"Editing code or notes",look:"Reading code and past results",think:"Thinking about the next change"},
+part:{new:"Testing the new version",old:"Testing the previous version on the same scenes"},testing:"Testing the frozen code on unseen tasks",method:"Rewriting its own notes and tools",
+since:t=>`This step started ${t} ago`,usual:m=>`, usually takes ${m} min`,runs:(a,b)=>`${a} of ${b} runs done`,counts:c=>`So far: ${c.tries} practice ${c.tries===1?"session":"sessions"}, ${c.scripts} scripts run, ${c.edits} edits.`,
+idle:"Waiting",idleWhy:"Round 1 is finished. If the new way of practising works on RoboCasa, round 2 starts here too.",idlePaused:"This experiment is paused.",
+practice:"Practice so far",skill:{pick:"Pick and place",open:"Open and close",turn:"Turn and press",compose:"Multi-step tasks"},thisGen:"practising now",
+skillNote:"Round 2 trains these basics one at a time. Scores are on similar tasks it has not practised. Multi-step tasks start once every skill reaches 50%.",bands:["Tasks with full score","Tasks with part of the score","Tasks at zero"],bandNote:(n,m)=>`The ${n} tasks it has practised. Their average is ${m} of 100.`,
+feed:"Latest steps",ago:t=>`${t} ago`,genShort:(r,g)=>(r===2?"Round 2, gen ":"Generation ")+g,ev:{try:e=>`Practised in the simulator: ${e.ok} of ${e.runs} runs solved`,written:"Finished writing the new version",check:e=>`${e.kept?"New version kept":"New version dropped"}: practised tasks ${e.practised_old} to ${e.practised_new}, tasks it had not practised ${e.old} to ${e.new}`,method:"Improved its own notes and tools",test:(a,b)=>`Unseen tasks: ${a} (before: ${b})`},short:{atomic_unseen:"single-step ",composite_unseen:"multi-step "},
 h2Films:"Same scene, each generation",pFilms:"Pick a task to see how each version of the code handles the same scene. A filled dot means that version solved it.",
 filmNote:"These are unseen tasks, but not typical ones. We picked three RoboCasa tasks that some generation had solved and one, Open Oven, that none had. The RUABench task was the only one with any score when we chose it. The RoboDojo task was chosen before there were results. Runs are repeated for filming, so a clip can differ from the score.",
 quote:s=>`“${s}”`,gen:g=>`Generation ${g}`,solved:"✓ solved",failed:n=>"✗ not solved"+(n?`, ${n} points`:""),play:(t,g,ok)=>`Play or pause: ${t}, generation ${g}, ${ok?"solved":"not solved"}`,
-h2Detail:"Every task, every generation",pDetail:"Scores are out of 100, for tasks the agent has never practised. It never sees these results.",tries:n=>n===1?"1 try per task":`${n} tries per task`,noScore:n=>`No score yet on ${n} tasks: `,genCol:"Unseen, by generation",sep:", ",end:".",
-logTitle:"What happened",nothing:"Nothing finished yet.",wrote:"Wrote a first version without trying any task.",copied:"Started from generation 0 of round 1.",did:"Practised ",kept:(a,b)=>`Code kept: ${a} to ${b} lines.`,dropped:"The new code did no better and was dropped.",lines:n=>`${n} lines of code.`,tools:n=>` ${n} tools written for itself.`,
+round:n=>`round ${n}`,h2Detail:"Every task, every generation",pDetail:"Scores are out of 100, for tasks the agent has never practised. It never sees these results.",tries:n=>n===1?"1 try per task":`${n} tries per task`,noScore:n=>`No score yet on ${n} tasks: `,genCol:"Unseen, by generation",sep:", ",end:".",
 h2Limits:"Before you quote these numbers",pLimits:"These limits apply to everything above.",
 limits:[["One run each","Each round was run once. The control experiments that would show whether self-revision is what helps have not been run."],["Not leaderboard scores","RUABench and RoboDojo run on our port to Isaac Sim 6.1, not the official 5.1. Their scores cannot be compared with the official leaderboards."],["RoboDojo is a test set here","The agent practises on object placements we generate. The official scenes are used only for unseen tasks, and we do not enter the leaderboard."],["What the robot code gets","It reads depth images and camera calibration. In RUABench and RoboDojo, the simulation waits while the code computes."],["Different kinds of score","RoboCasa counts full successes. RUABench and RoboDojo give partial credit."],["Practised tasks change","More tasks join the practised set each generation, so the grey line is not a fixed yardstick."]],
 foot:"Delegative Robot-Use Agents. The source code is not public yet.",repo:"This page on GitHub",
@@ -235,28 +194,25 @@ lede:"Agent 不直接控制机器人，而是写控制机器人的代码。Claud
 gen0:"第 0 代",gen2:"第 2 代",hero0:"5 次里打开 1 次",hero2:"5 次里打开 4 次",heroA0:"播放或暂停：第 0 代没能打开洗碗机",heroA2:"播放或暂停：第 2 代打开了洗碗机",
 heroNote:"任务是“打开洗碗机的门”，agent 从没练习过。这是进步最明显的一个任务，不代表平均水平，平均成绩见下方。",
 steps:[["写代码","练习新任务，修改控制机器人的代码"],["检查","新代码得分不低于旧代码才保留"],["改进方法","改写自己的笔记和工具，留给下一轮"],["测试没见过的任务","代码冻结，不运行语言模型"]],
-nowTitle:"现在的进度",nowSub:"走完这四步就是一代。",genOf:(a,b)=>`第 ${a} 代，共到第 ${b} 代`,skip:"第 1 代开始有",paused:"已暂停",stepDone:"完成",done:"已完成",openGen:n=>`第二轮，第 ${n} 代，不设上限`,waits:"第一轮已完成",round:n=>["","第一轮","第二轮"][n],sub1:a=>`${a}。第一轮`,
-h2Second:"第二轮：先练基本功",pSecond:"第一轮里 agent 混着练各种任务。现在它在 RoboCasa 上每一代只练一个基本技能，每个技能都有一半的成功率之后，才开始练多步任务。只要成绩还在涨，就一直跑下去。如果这个办法有效，RUABench 和 RoboDojo 也会开第二轮。进度条是它在没练过的同类任务上的成功率。",
-skill:{pick:["拿起和放下","把物体从一处拿到另一处"],open:["打开和关上","门、抽屉、盖子和烤架"],turn:["转动和按压","旋钮、水龙头和按钮"],compose:["多步任务","把几个技能连起来用"]},practising:"这一代练它",was:n=>`最开始 ${n}%`,goal:"竖线是 50%",
-secondName:"没见过的任务，第二轮",secondSub:n=>`和第一轮用同一套测试，第一轮最后是 ${n}%`,axisGen:"代",tipGen:g=>`第 ${g} 代`,
-retest:(n,a,z,g,l,h)=>`每个任务换 ${n} 个新场景重测，第一版和最后一版分别是 ${a}% 和 ${z}%（${g} 个百分点，区间 ${l} 到 ${h}）。`,didSkill:s=>`只练了一个技能：${s}。`,
-h2Doing:"现在具体在做什么",pDoing:"这是上次更新时的快照，大约每六分钟更新一次。试跑就是在模拟器里练习，失败很正常。",
-actHead:(r,g,step)=>`${r===2?"第二轮，":""}第 ${g} 代 · ${step}`,
-doing:{try:(ts,n)=>`正在模拟器里试跑${ts.length===1?` ${words(ts[0])}`:` ${ts.length} 个任务`}，每个 ${n} 次`,script:"正在运行自己写的分析脚本",edit:"正在改代码或笔记",look:"正在看代码、图像和之前的结果",think:"正在想下一步怎么改"},
-part:{new:"正在测新版本",old:"正在用同样的场景测上一个版本"},testing:"代码已冻结，正在测它没见过的任务",method:"正在改写笔记和工具，留给下一代用",
-goalSkill:s=>`这一代练的技能：${s}。`,since:t=>`这一步开始于 ${t}前。`,usual:m=>`通常需要 ${m} 分钟左右。`,runs:(a,b)=>`已跑完 ${a} 次，共 ${b} 次`,cTries:"次试跑",cScripts:"次脚本",cEdits:"次修改",lastTry:"每个练习任务最近一次试跑",more:n=>`另外 ${n} 个任务最近一次都没有成功`,
-short:{atomic_unseen:"单步 ",composite_unseen:"多步 "},feed:"最近的动态",ago:t=>`${t}前`,ev:{try:(n,k,m)=>`试跑 ${n} 个任务，${m} 次里成功 ${k} 次`,written:"新版本写完了",check:e=>`${e.kept?"新版本保留":"新版本放弃"}。练过的任务从 ${e.practised_old} 到 ${e.practised_new}，没练过的同类任务从 ${e.old} 到 ${e.new}`,method:"改进了自己的笔记和工具",test:(a,b)=>`测了没见过的任务：${a}，上一代：${b}`},
-h2Results:"练习能带到新任务上吗？",pResults:"重点看紫线：agent 从没练习过的任务。灰色虚线是练习过的任务。浅色区域是按任务计算的 95% 区间。",
+seg:["写代码","检查","改进方法","测试"],
+chip:(r,g)=>(r===2?"第二轮 ":"")+`第 ${g} 代`,chipEnd:"第一轮已完成",paused:"已暂停",
+h2Results:"三个 benchmark，实时进展",pResults:"重点看紫线：agent 从没练习过的任务。每一代走四步：写代码，检查，改进自己的方法，最后把冻结的代码拿到没见过的任务上测试。",
 about:{robocasa:"厨房任务，可移动的单臂机器人",ruabench:"会自己动的东西：传送带、转盘、液体",robodojo:"桌面任务，双臂机器人"},
-set:{atomic_unseen:"没见过，单步",composite_unseen:"没见过，多步",unseen_tasks:"没见过"},practised:"练习过的任务",nTasks:(s,n)=>`${s}（${n} 个任务）`,
-of:(pc,k,first)=>(k==="atomic_unseen"?"没见过的单步任务上的":"没见过的任务上的")+(pc?"成功率":"平均得分，满分 100")+(first==null?"":`。最开始是 ${first}${pc}`)+"。",none:"还没有成绩。",empty:"第一次测试结束后，成绩会显示在这里。",
-axis:"练习过的任务数",svg:(b,pc)=>`${b}：${pc?"成功率":"平均得分"}随练习任务数的变化。用左右方向键查看数值。`,tip:(g,n)=>`第 ${g} 代，练习过 ${n} 个任务`,to:"到",
-better:"比第一版好",worse:"比第一版差",flat:"还没有明显进步",start:"这是练习之前的起点。",gain:(m,a,b,pc)=>`没见过的任务：${pc?"成功率":"得分"}比第 0 代变化 ${m} 个${pc?"百分点":"点"}（95% 区间 ${a} 到 ${b}）。`,
+set:{atomic_unseen:"没见过，单步",composite_unseen:"没见过，多步",unseen_tasks:"没见过"},line:{unseen:"没见过的任务",r1:"没见过，第一轮",r2:"没见过，第二轮",seen:"练习过的任务"},
+of:(pc,k,first,r)=>(r?`第${"一二"[r-1]}轮，`:"")+(k==="atomic_unseen"?"没见过的单步任务的":"没见过的任务的")+(pc?"成功率":"平均分，满分 100")+(first==null?"":`，最开始是 ${first}${pc}`)+"。",none:"还没有成绩。",empty:"第一次测试结束后，成绩会显示在这里。",
+axis:"代",svg:(b,pc)=>`${b}：每一代的${pc?"成功率":"平均得分"}。用左右方向键查看数值。`,to:"到",
+better:"比第一版好",worse:"比第一版差",flat:"还没有明显进步",gain:(m,a,b,pc)=>`比第 0 代变化 ${m} 个${pc?"百分点":"点"}（95% 区间 ${a} 到 ${b}）。`,retest:(n,a,z)=>`每个任务换 ${n} 个新场景重测：${a}% 到 ${z}%。`,multi:(a,z)=>`多步任务：${a}% 到 ${z}%。`,
+now:"现在在做",doing:{try:(ts,n)=>`在模拟器里试跑${ts.length===1?` ${words(ts[0])}`:` ${ts.length} 个任务`}，每个 ${n} 次`,script:"运行自己写的分析脚本",edit:"修改代码或笔记",look:"查看代码和之前的结果",think:"思考下一步怎么改"},
+part:{new:"测试新版本",old:"用同样的场景测试上一个版本"},testing:"用冻结的代码测试没见过的任务",method:"改写自己的笔记和工具",
+since:t=>`这一步开始于 ${t}前`,usual:m=>`，通常要 ${m} 分钟`,runs:(a,b)=>`已跑完 ${a} 次，共 ${b} 次`,counts:c=>`到目前为止：试跑 ${c.tries} 次，跑脚本 ${c.scripts} 次，修改 ${c.edits} 次。`,
+idle:"等待中",idleWhy:"第一轮已经跑完。如果新的练法在 RoboCasa 上有效，这里也会开始第二轮。",idlePaused:"这个实验已暂停。",
+practice:"练得怎么样",skill:{pick:"拿起和放下",open:"打开和关上",turn:"转动和按压",compose:"多步任务"},thisGen:"正在练",
+skillNote:"第二轮一次只练一个基本技能，分数是在没练过的同类任务上测的。每个技能都到 50% 之后，才开始练多步任务。",bands:["满分的任务","拿到部分分的任务","零分的任务"],bandNote:(n,m)=>`一共练过 ${n} 个任务，平均 ${m} 分。`,
+feed:"最近的动态",ago:t=>`${t}前`,genShort:(r,g)=>(r===2?"第二轮 ":"")+`第 ${g} 代`,ev:{try:e=>`在模拟器里练习：${e.runs} 次里成功 ${e.ok} 次`,written:"新版本写完了",check:e=>`${e.kept?"新版本保留":"新版本放弃"}：练过的任务从 ${e.practised_old} 到 ${e.practised_new}，没练过的任务从 ${e.old} 到 ${e.new}`,method:"改进了自己的笔记和工具",test:(a,b)=>`没见过的任务：${a}（上一代：${b}）`},short:{atomic_unseen:"单步 ",composite_unseen:"多步 "},
 h2Films:"同一个场景，每一代的表现",pFilms:"选一个任务，看每一版代码在同一个场景里怎么做。实心圆点表示那一版完成了任务。",
 filmNote:"这些都是 agent 没见过的任务，但不代表平均水平。RoboCasa 选了三个有某一代完成过的任务，加上一个各代都没完成的 Open Oven。RUABench 选的是当时唯一有得分的任务。RoboDojo 的任务是在出成绩之前选的。视频是重新运行后录的，结果可能和得分不一致。",
 quote:s=>`“${s}”`,gen:g=>`第 ${g} 代`,solved:"✓ 完成",failed:n=>"✗ 没完成"+(n?`，${n} 分`:""),play:(t,g,ok)=>`播放或暂停：${t}，第 ${g} 代，${ok?"完成":"没完成"}`,
-h2Detail:"每个任务，每一代",pDetail:"满分 100，都是 agent 从没练习过的任务。它看不到这些成绩。任务名保留官方英文。",tries:n=>`每个任务试 ${n} 次`,noScore:n=>`还有 ${n} 个任务没有得分：`,genCol:"没见过，按代",sep:"、",end:"。",
-logTitle:"过程记录",nothing:"还没有完成的一代。",wrote:"没有试过任何任务，直接写出第一版。",copied:"从第一轮的第 0 代开始。",did:"练习了 ",kept:(a,b)=>`新代码保留：从 ${a} 行到 ${b} 行。`,dropped:"新代码没有更好，已放弃。",lines:n=>`代码 ${n} 行。`,tools:n=>`给自己写了 ${n} 个工具。`,
+round:n=>["","第一轮","第二轮"][n],h2Detail:"每个任务，每一代",pDetail:"满分 100，都是 agent 从没练习过的任务。它看不到这些成绩。任务名保留官方英文。",tries:n=>`每个任务试 ${n} 次`,noScore:n=>`还有 ${n} 个任务没有得分：`,genCol:"没见过，按代",sep:"、",end:"。",
 h2Limits:"引用这些数字之前",pLimits:"下面几点适用于本页所有成绩。",
 limits:[["每一轮只跑了一次","还没有做对照实验，所以不能说明是“自己改进方法”起了作用。"],["不是榜单成绩","RUABench 和 RoboDojo 跑在我们移植的 Isaac Sim 6.1 上，官方用的是 5.1，得分不能和官方榜单比较。"],["RoboDojo 只当测试集用","Agent 练习用的是我们自己生成的物体摆放，官方场景只用来测没见过的任务。我们不提交榜单。"],["机器人代码能用什么","它能读取深度图像和相机参数。在 RUABench 和 RoboDojo 里，代码计算时仿真会暂停等待。"],["计分方式不同","RoboCasa 只算完全成功。RUABench 和 RoboDojo 完成一部分也有分。"],["练习过的任务会变","每一代都会加入新的练习任务，所以灰线前后不能直接比较。"]],
 foot:"Delegative Robot-Use Agents。源代码暂未公开。",repo:"本页的 GitHub 仓库",
@@ -277,63 +233,57 @@ const keyline=s=>el("span",{class:"key",style:`background:${s.dash?`repeating-li
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm&&!e.target.dataset.held?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});
 const arm=b=>{const v=b.querySelector("video");v.muted=true;b.onclick=()=>{const p=v.paused;v.dataset.held=p?"":"1";p?v.play().catch(()=>{}):v.pause()};io.observe(v);return b};
 
-function board(d){const out=[el("div",{class:"st"},el("b",{},T.nowTitle),el("p",{},T.nowSub)),...T.steps.map(([a,b])=>el("div",{class:"st"},el("b",{},a),el("p",{},b)))];
-  for(const b0 of d.benchmarks){const b=d.round2&&b0.id===d.round2.id?d.round2:b0,n=b.now,end=n.state==="finished",t=n.state==="running"?span(n.since):T.paused;
-    out.push(el("div",{class:"who"},el("h3",{},b.name),el("span",{},el("span",{class:"gens","aria-hidden":"true"},...Array.from({length:(n.total??Math.min(n.gen,9))+1},(_,i)=>{const at=n.total==null?Math.min(n.gen,9):n.gen;return el("i",{class:end||i<at?"y":i===at?"c":""})})),n.total==null?T.openGen(n.gen):end&&b.id==="ruabench"?T.waits:T.genOf(n.gen,n.total))));
-    T.steps.forEach(([a],i)=>{const skip=n.gen===0&&i===2,c=end||i<n.phase?"past":i===n.phase?"cur":"next",node=el("div",{class:"node"});
-      if(c==="past"&&!skip){const g=sv("svg",{viewBox:"0 0 12 12","aria-hidden":"true"});g.append(sv("path",{d:"M2.5 6.4 5 8.8 9.6 3.6"}));node.append(g)}
-      out.push(el("div",{class:`cell ${skip?"next":c}${i===3?" last":""}`,...(c==="cur"?{"aria-current":"step"}:{})},node,el("p",{},skip?T.skip:c==="cur"?t:c==="past"?T.stepDone:"")))});
-    out.push(el("div",{class:"phase"},end?T.done:`${T.steps[n.phase][0]} · ${t}`))}
-  $("board").replaceChildren(...out)}
-
-function doing(d){const A=d.activity||[],now=Date.now()/1000;$("doing").hidden=!A.length;if(!A.length)return;
-  $("acts").replaceChildren(...A.map(a=>{const w=a.doing,s=a.phase===1?T.part[a.part]:a.phase===3?T.testing:a.phase===2?T.method:w.kind==="try"?T.doing.try(w.tasks,w.n):T.doing[w.kind],g=a.progress,c=a.counts,
-      P=[...a.practice].sort((x,y)=>y.ok/y.n-x.ok/x.n),top=P.filter(p=>p.ok).slice(0,8),zero=P.length-P.filter(p=>p.ok).length;
-    return el("article",{class:"act"},el("h3",{},a.name),el("p",{class:"small"},T.actHead(a.round,a.gen,T.steps[a.phase][0])),el("p",{class:"is"},s),
-      a.phase===0&&w.kind==="try"&&w.tasks.length>1?el("p",{class:"small"},...names(w.tasks.slice(0,6)).slice(0,-1),w.tasks.length>6?"…":""):null,
-      el("p",{class:"small"},(a.skill?T.goalSkill(T.skill[a.skill][0])+(T===EN?" ":""):"")+T.since(span(a.since))+(a.usual?T.usual(a.usual):"")),
-      g?el("div",{},el("div",{class:"bar","aria-hidden":"true"},el("i",{style:`width:${100*g.done/g.total}%`})),el("p",{class:"small"},T.runs(g.done,g.total))):null,
-      c?el("div",{class:"nums"},...[[c.tries,T.cTries],[c.scripts,T.cScripts],[c.edits,T.cEdits]].map(([v,l])=>el("p",{class:"small"},el("b",{style:"color:var(--ink)"},String(v)),l))):null,
-      P.length?el("div",{class:"recent"},el("p",{class:"small"},T.lastTry),el("ol",{},...top.map(p=>el("li",{},el("span",{},words(p.task)),el("span",{class:"ticks","aria-hidden":"true"},...Array.from({length:p.n},(_,i)=>el("i",{class:i<p.ok?"y":""}))),el("span",{},`${p.ok}/${p.n}`)))),zero?el("p",{class:"rest"},T.more(zero)):null):null)}));
-  const by=id=>d.benchmarks.find(b=>b.id===id),V=(o,b)=>Object.entries(o).map(([k,v])=>(T.short[k]||"")+v+pct(b)).join(T.sep);
-  $("feed").replaceChildren(el("h3",{},T.feed),el("ol",{class:"log"},...d.events.slice(0,8).map(e=>{const b=by(e.id),t=e.kind==="try"?T.ev.try(e.tasks.length,e.tasks.reduce((s,x)=>s+x[1],0),e.tasks.length*e.n):e.kind==="check"?T.ev.check(e):e.kind==="test"?T.ev.test(V(e.sets,b),V(e.before,b)):T.ev[e.kind];
-    return el("li",{class:e.kind==="check"||e.kind==="test"?"key1":""},el("div",{class:"row"},el("b",{},`${e.name} · ${T.gen(e.gen)}`),el("span",{class:"small"},T.ago(span(e.time)))),el("p",{},t))})))}
-
-function chart(b){const last=b.gens.at(-1),k0=b.sets[0].key,pc=pct(b),head=el("div",{},el("h3",{},b.name),el("p",{class:"small"},b.sub||(b.retest?T.sub1(T.about[b.id]):T.about[b.id]))),X=g=>b.byGen?g.gen:g.practised;
-  if(!last)return el("article",{class:"panel"},head,el("p",{class:"big"},"–"),el("p",{class:"of"},T.none),el("div",{class:"empty"},T.empty),el("p"));
-  const first=b.gens.length>1?b.gens[0].sets[k0].mean:null;
-  const S=b.sets.map((s,i)=>({name:T.nTasks(T.set[s.key],s.n),col:COL[i],pts:b.gens.map(g=>[X(g),g.sets[s.key].mean,g.sets[s.key].ci])}));
-  const seen=b.gens.filter(g=>g.seen!=null).map(g=>[X(g),g.seen]);if(seen.length)S.push({name:T.practised,col:SEEN,pts:seen,dash:"5 5"});
-  const W=330,H=220,L=30,R=34,TP=10,B=38,xs=b.gens.map(X),step=b.byGen?Math.ceil(Math.max(xs.at(-1),4)/8):xs.length>1?xs[1]-xs[0]:5,xm=b.byGen?Math.max(xs.at(-1),4):Math.max(step*b.now.total,xs.at(-1)),
-    top=Math.max(...S.flatMap(s=>s.pts.map(p=>p[2]?Math.max(p[1],p[2][1]):p[1]))),ym=[20,40,60,80,100].find(v=>v>=top)||100,x=v=>L+(W-L-R)*v/xm,y=v=>TP+(H-TP-B)*(1-v/ym);
-  const g=sv("svg",{viewBox:`0 0 ${W} ${H}`,role:"img",tabindex:0,"aria-label":T.svg(b.name,pc)});
+function plot(name,S,pc){const all=S.flatMap(s=>s.pts),xm=Math.max(5,...all.map(p=>p[0])),step=Math.ceil(xm/8),W=330,H=196,L=30,R=36,TP=10,B=36,
+    top=Math.max(...all.map(p=>p[2]?p[2][1]:p[1])),ym=[20,40,60,80,100].find(v=>v>=top)||100,x=v=>L+(W-L-R)*v/xm,y=v=>TP+(H-TP-B)*(1-v/ym);
+  const g=sv("svg",{viewBox:`0 0 ${W} ${H}`,role:"img",tabindex:0,"aria-label":T.svg(name,pc)});
   for(let v=0;v<=ym;v+=ym/4)g.append(sv("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)"}),sv("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},v));
-  for(let v=0;v<=xm;v+=step)g.append(sv("text",{x:x(v),y:H-B+18,"text-anchor":"middle"},v));
-  g.append(sv("text",{x:(L+W-R)/2,y:H-2,"text-anchor":"middle"},b.byGen?T.axisGen:T.axis));
-  const s0=S[0];if(s0.pts.length>1)g.append(sv("path",{d:"M"+s0.pts.map(p=>x(p[0])+","+y(p[2][1])).join("L")+"L"+[...s0.pts].reverse().map(p=>x(p[0])+","+y(p[2][0])).join("L")+"Z",fill:s0.col,opacity:.09}));
-  else g.append(sv("line",{x1:x(0),x2:x(0),y1:y(s0.pts[0][2][0]),y2:y(s0.pts[0][2][1]),stroke:s0.col,"stroke-width":8,opacity:.18}));
+  for(let v=0;v<=xm;v+=step)g.append(sv("text",{x:x(v),y:H-B+17,"text-anchor":"middle"},v));
+  g.append(sv("text",{x:(L+W-R)/2,y:H-3,"text-anchor":"middle"},T.axis));
+  const m=S[0].pts;if(m.length>1)g.append(sv("path",{d:"M"+m.map(p=>x(p[0])+","+y(p[2][1])).join("L")+"L"+[...m].reverse().map(p=>x(p[0])+","+y(p[2][0])).join("L")+"Z",fill:S[0].col,opacity:.1}));
   const ends=[];
-  for(const s of [...S].reverse()){g.append(sv("path",{d:"M"+s.pts.map(p=>x(p[0])+","+y(p[1])).join("L"),fill:"none",stroke:s.col,"stroke-width":2,"stroke-dasharray":s.dash||"none","stroke-linejoin":"round","stroke-linecap":"round"}));
-    s.pts.forEach(p=>g.append(sv("circle",{cx:x(p[0]),cy:y(p[1]),r:3.6,fill:"var(--bg)",stroke:s.col,"stroke-width":2})));
-    const p=s.pts.at(-1),yy=y(p[1]);if(!ends.some(e=>Math.abs(e-yy)<13)){ends.push(yy);g.append(sv("text",{x:x(p[0])+9,y:yy+4,class:"end"},p[1]))}}
+  for(const s of [...S].reverse()){g.append(sv("path",{d:"M"+s.pts.map(p=>x(p[0])+","+y(p[1])).join("L"),fill:"none",stroke:s.col,"stroke-width":s===S[0]?2.5:2,"stroke-dasharray":s.dash||"none","stroke-linejoin":"round","stroke-linecap":"round"}));
+    s.pts.forEach(p=>g.append(sv("circle",{cx:x(p[0]),cy:y(p[1]),r:s===S[0]?4:3.2,fill:"var(--bg)",stroke:s.col,"stroke-width":2})))}
+  for(const s of S){const p=s.pts.at(-1),yy=y(p[1]);if(!ends.some(e=>Math.abs(e[1]-yy)<13&&Math.abs(e[0]-p[0])<1)){ends.push([p[0],yy]);g.append(sv("text",{x:x(p[0])+9,y:yy+4,class:"end"},p[1]))}}
   const hair=sv("line",{y1:TP,y2:H-B,stroke:"var(--ink2)",visibility:"hidden"});g.append(hair);
-  let at=xs.length-1;const show=(i,cx,cy)=>{at=i;const v=xs[i];hair.setAttribute("x1",x(v));hair.setAttribute("x2",x(v));hair.setAttribute("visibility","visible");
-    $("tip").replaceChildren(el("div",{class:"small"},b.byGen?T.tipGen(v):T.tip(b.gens[i].gen,v)),...S.flatMap(s=>{const p=s.pts.find(p=>p[0]===v);return p?[el("div",{},keyline(s),el("b",{},p[1]+pc),` ${s.name}`+(p[2]?` (${p[2][0]} ${T.to} ${p[2][1]})`:""))]:[]}));
+  let at=Math.max(...m.map(p=>p[0]));const last=Math.max(...all.map(p=>p[0])),show=(v,cx,cy)=>{at=v;hair.setAttribute("x1",x(v));hair.setAttribute("x2",x(v));hair.setAttribute("visibility","visible");
+    $("tip").replaceChildren(el("div",{class:"small"},T.gen(v)),...S.flatMap(s=>{const p=s.pts.find(p=>p[0]===v);return p?[el("div",{},keyline(s),el("b",{},p[1]+pc),` ${s.name}`+(p[2]?` (${p[2][0]} ${T.to} ${p[2][1]})`:""))]:[]}));
     const t=$("tip");t.style.display="block";t.style.left=Math.max(6,Math.min(cx+14,innerWidth-t.offsetWidth-8))+"px";t.style.top=Math.max(6,cy-t.offsetHeight-12)+"px"};
   const hide=()=>{$("tip").style.display="none";hair.setAttribute("visibility","hidden")};
-  g.addEventListener("pointermove",e=>{const r=g.getBoundingClientRect(),v=((e.clientX-r.left)/r.width*W-L)/(W-L-R)*xm;show(xs.reduce((m,q,i)=>Math.abs(q-v)<Math.abs(xs[m]-v)?i:m,0),e.clientX,e.clientY)});
+  g.addEventListener("pointermove",e=>{const r=g.getBoundingClientRect(),v=((e.clientX-r.left)/r.width*W-L)/(W-L-R)*xm;show(Math.max(0,Math.min(last,Math.round(v))),e.clientX,e.clientY)});
   g.addEventListener("pointerleave",hide);g.addEventListener("blur",hide);
-  const key=()=>{const r=g.getBoundingClientRect();show(at,r.left+x(xs[at])/W*r.width,r.top+40)};g.addEventListener("focus",key);
-  g.addEventListener("keydown",e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){at=Math.max(0,Math.min(xs.length-1,at+k));key();e.preventDefault()}});
-  const q=last.gain;
-  return el("article",{class:"panel"},head,el("p",{class:"big"},last.sets[k0].mean+pc),el("p",{class:"of"},T.of(pc,k0,first)),
-    el("div",{class:"plot"},g,el("div",{class:"legend"},...S.map(s=>el("span",{},keyline(s),s.name)))),
-    el("p",{class:"verdict"},q?el("b",{},q.ci[0]>0?T.better:q.ci[1]<0?T.worse:T.flat):null,q?T.gain(signed(q.mean),signed(q.ci[0]),signed(q.ci[1]),pc):T.start,b.retest?(t=>T.retest(b.retest.episodes,t.first,t.last,signed(t.gain),signed(t.ci[0]),signed(t.ci[1])))(b.retest.sets[k0]):null))}
+  const key=()=>{const r=g.getBoundingClientRect();show(at,r.left+x(at)/W*r.width,r.top+40)};g.addEventListener("focus",key);
+  g.addEventListener("keydown",e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){at=Math.max(0,Math.min(last,at+k));key();e.preventDefault()}});
+  return el("div",{class:"plot"},g,el("div",{class:"legend"},...S.map(s=>el("span",{},keyline(s),s.name))))}
 
-function second(d){const b=d.round2;$("second").hidden=!b?.gens.length;if(!b?.gens.length)return;const z=b.gens.at(-1).skills,first=k=>b.gens.find(g=>k in g.skills).skills[k];
-  $("skills").replaceChildren(...Object.keys(z).map(k=>{const [n,about]=T.skill[k];return el("div",{class:"sk"},el("h3",{},n,b.practising===k?el("span",{},T.practising):null),el("output",{},z[k]+"%"),el("p",{class:"small"},about),
-    el("div",{class:"track","aria-hidden":"true"},el("i",{style:`width:${z[k]}%`}),el("u",{style:"left:50%"})),el("p",{class:"small"},el("span",{},T.was(first(k))),el("span",{},T.goal)))}));
-  const r1=d.benchmarks.find(x=>x.id===b.id);$("second-chart").replaceChildren(chart({...b,name:T.secondName,sub:T.secondSub(r1.gens.at(-1).sets[b.sets[0].key].mean),byGen:true}))}
+const meter=(name,v,text,tag)=>el("li",{},el("span",{},name,tag?el("span",{class:"small"},` · ${tag}`):null),el("span",{},text),el("div",{class:"bar","aria-hidden":"true"},el("i",{style:`width:${v}%`})));
+
+function now(b,cur,a){const n=cur.now,segs=el("ol",{class:"segs"},...T.seg.map((t,i)=>el("li",{class:n.state==="finished"||i<n.phase?"past":i===n.phase?"cur":"",...(n.state!=="finished"&&i===n.phase?{"aria-current":"step"}:{})},t)));
+  if(!a)return el("div",{class:"at"},el("b",{},T.now),segs,el("p",{class:"is"},n.state==="finished"?T.idle:T.paused),el("p",{class:"small"},n.state==="finished"?T.idleWhy:T.idlePaused));
+  const w=a.doing,g=a.progress,s=a.phase===1?T.part[a.part]:a.phase===3?T.testing:a.phase===2?T.method:w.kind==="try"?T.doing.try(w.tasks,w.n):T.doing[w.kind];
+  return el("div",{class:"at"},el("b",{},T.now),segs,el("p",{class:"is"},s),
+    g?el("div",{class:"bar","aria-hidden":"true"},el("i",{style:`width:${100*g.done/g.total}%`})):null,g?el("p",{class:"small"},T.runs(g.done,g.total)):null,
+    el("p",{class:"small"},T.since(span(a.since))+(a.usual?T.usual(a.usual):"")+T.end),a.counts&&a.phase===0?el("p",{class:"small"},T.counts(a.counts)):null)}
+
+function practice(cur){const g=cur.gens.at(-1),pc=pct(cur);
+  if(g?.skills)return el("div",{class:"how"},el("b",{},T.practice),el("ol",{},...Object.entries(g.skills).map(([k,v])=>meter(T.skill[k],v,v+"%",cur.practising===k?T.thisGen:""))),el("p",{class:"small"},T.skillNote));
+  if(!g?.seen_tasks)return el("div",{class:"how"},el("b",{},T.practice),el("p",{class:"small"},T.none));
+  const t=Object.values(g.seen_tasks),n=t.length,c=[t.filter(v=>v>=99.5).length,0,t.filter(v=>v===0).length];c[1]=n-c[0]-c[2];
+  return el("div",{class:"how"},el("b",{},T.practice),el("ol",{},...T.bands.map((l,i)=>meter(l,100*c[i]/n,String(c[i])))),el("p",{class:"small"},T.bandNote(n,g.seen+pc)))}
+
+function col(b,r2,a){const cur=r2||b,n=cur.now,k0=b.sets[0].key,pc=pct(b),last=b.gens.at(-1),run=n.state==="running";
+  const head=el("div",{class:"top"},el("div",{class:"row"},el("h3",{},b.name),el("span",{class:"chip"+(run?" on":"")},el("span",{class:"dot"}),n.state==="finished"?T.chipEnd:run?T.chip(r2?2:1,n.gen):T.paused)),el("p",{class:"small"},T.about[b.id]));
+  if(!last)return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},"–"),el("p",{class:"of"},T.none)),el("div",{},el("div",{class:"empty"},T.empty)),el("div"),now(b,cur,a),practice(cur));
+  const line=(x,name,color)=>({name,col:color,pts:x.gens.map(g=>[g.gen,g.sets[k0].mean,g.sets[k0].ci])}),seen=cur.gens.filter(g=>g.seen!=null).map(g=>[g.gen,g.seen]),
+    S=r2?.gens.length?[line(r2,T.line.r2,"var(--s1)"),line(b,T.line.r1,"var(--s3)")]:[line(b,T.line.unseen,"var(--s1)")];
+  if(seen.length)S.push({name:T.line.seen,col:SEEN,pts:seen,dash:"5 5"});
+  const best=r2?.gens.length&&r2.gens.at(-1).sets[k0].mean>last.sets[k0].mean?r2:b,z=best.gens.at(-1),f=best.gens[0],q=z.gain,v=z.sets[k0].mean,o=best.gens.length>1?f.sets[k0].mean:null,rn=r2?(best===r2?2:1):0,k1=b.sets[1]?.key,rt=best===b&&b.retest?.sets[k0];
+  return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},v+pc),el("p",{class:"of"},(o!=null&&v<=o&&T.ofFlat||T.of)(pc,k0,o,rn))),plot(b.name,S,pc),
+    el("p",{class:"verdict"},q?el("b",{},q.ci[0]>0?T.better:q.ci[1]<0?T.worse:T.flat):null,(q?T.gain(signed(q.mean),signed(q.ci[0]),signed(q.ci[1]),pc):"")+(rt?T.retest(b.retest.episodes,rt.first,rt.last):"")+(k1?T.multi(f.sets[k1].mean,z.sets[k1].mean):"")),now(b,cur,a),practice(cur))}
+
+function cols(d){const R=d.round2,by=id=>d.benchmarks.find(b=>b.id===id),V=(o,b)=>Object.entries(o).map(([k,v])=>(T.short[k]||"")+v+pct(b)).join(T.sep),two=id=>R&&R.id===id;
+  $("cols").replaceChildren(...d.benchmarks.map(b=>col(b,two(b.id)?R:null,(d.activity||[]).find(a=>a.id===b.id))));
+  $("feed").replaceChildren(el("h3",{},T.feed),el("ol",{},...(d.events||[]).slice(0,8).map(e=>{const b=by(e.id),t=e.kind==="try"||e.kind==="check"?T.ev[e.kind](e):e.kind==="test"?T.ev.test(V(e.sets,b),V(e.before,b)):T.ev[e.kind];
+    return el("li",{class:e.kind==="check"||e.kind==="test"?"key1":""},el("b",{},e.name),el("span",{},T.genShort(e.round,e.gen)),el("p",{},t),el("time",{datetime:new Date(e.time*1000).toISOString()},T.ago(span(e.time))))})))}
 
 function films(d){const all=d.benchmarks.flatMap(b=>b.clips.map(c=>({...c,bench:b.name})));$("films").hidden=!all.length;if(!all.length)return;
   if(!all.some(c=>c.task===film))film=all[0].task;
@@ -349,15 +299,12 @@ function detail(d){const all=d.benchmarks.flatMap(b=>d.round2?.gens.length&&b.id
       el("tbody",{},...any.map(t=>el("tr",{},el("th",{scope:"row"},words(t)),...cells(t).map(v=>el("td",{class:"v"+(v===0?0:v<=25?1:v<=50?2:v<=75?3:4)},String(v))))))):null,
       rs=none.length?el("p",{class:"rest"},el("b",{},T.noScore(none.length)),...names(none)):null;
     b.sets.length>1?H.push(el("div",{},tb,rs)):H.push(...[tb&&el("div",{},tb),rs].filter(Boolean))}
-  $("heat").replaceChildren(...H);
-  $("log").replaceChildren(el("h3",{},T.logTitle),b.gens.length?el("ol",{},...b.gens.map((g,i)=>{const p=b.gens[i-1],t=new Date(g.time*1000);
-    return el("li",{},el("div",{class:"row"},el("b",{},T.gen(g.gen)),el("time",{class:"small",datetime:t.toISOString()},t.toLocaleString(lang==="zh"?"zh-CN":"en",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))),
-      el("p",{},...(p?g.skill?[T.didSkill(T.skill[g.skill][0])]:[T.did,...names(g.new_tasks)]:[g.skills?T.copied:T.wrote])),el("p",{},p?(g.accepted?T.kept(p.lines,g.lines):T.dropped)+T.tools(g.tools):T.lines(g.lines)))}).reverse()):el("p",{class:"small"},T.nothing))}
+  $("heat").replaceChildren(...H);}
 
 function clock(d){const old=Date.now()/1000-d.updated>5400,m=Math.round((Date.now()/1000-d.updated)/60),l=$("live");l.classList.toggle("on",!old&&[...d.benchmarks,d.round2].some(b=>b?.now.state==="running"));l.lastElementChild.textContent=old?T.stale(span(d.updated)):T.live(m<1?"":span(d.updated))}
 function words0(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",T[e.dataset.a]));
   $("lang").textContent=T.other;$("lang").lang=lang==="zh"?"en":"zh-CN";$("limitlist").replaceChildren(...T.limits.map(([a,b])=>el("div",{},el("h3",{},a),el("p",{},b))))}
-function draw(force){if(!D)return;clock(D);board(D);doing(D);const k=JSON.stringify([...D.benchmarks,D.round2||{}].map(({now,...b})=>b));if(force||k!==shown){shown=k;$("charts").replaceChildren(...D.benchmarks.map(b=>chart(b)));second(D);films(D);detail(D)}}
+function draw(force){if(!D)return;clock(D);cols(D);const k=JSON.stringify([...D.benchmarks,D.round2||{}].map(({now,...b})=>b));if(force||k!==shown){shown=k;films(D);detail(D)}}
 $("lang").onclick=()=>{lang=lang==="zh"?"en":"zh";T=lang==="zh"?ZH:EN;store.set(lang);const u=new URL(location);if(u.searchParams.has("lang")){u.searchParams.set("lang",lang);history.replaceState(null,"",u)}words0();draw(true)};
 async function tick(){try{D=await(await fetch("data.json?"+Date.now(),{cache:"no-store"})).json();draw()}catch(e){if(!D)$("live").lastElementChild.textContent=T.fail}}
 words0();document.querySelectorAll(".pair .vid").forEach(arm);tick();setInterval(tick,60000);
