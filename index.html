@@ -224,6 +224,7 @@ limits:[["每一轮只跑了一次","还没有做对照实验，所以不能说�
 foot:"Delegative Robot-Use Agents。源代码暂未公开。各 benchmark 的 logo 归其项目所有。",repo:"本页的 GitHub 仓库",
 live:a=>a?`直播中，${a}前更新`:"直播中，刚刚更新",stale:a=>`已停止更新，上次更新在 ${a}前`,min:m=>`${m} 分钟`,hour:(h,m)=>`${h} 小时 ${m} 分钟`,day:n=>`${n} 天`,fail:"成绩没有加载出来，请刷新重试。"};
 const SAY={OpenDishwasher:"打开洗碗机的门。",PickPlaceCounterToSink:"把台面上的青柠放进水槽。",TurnOnBlender:"按电源键打开搅拌机。",OpenOven:"打开烤箱的门。","W-CUP-RESCUE-01":"按到达顺序救下两个移动的杯子，再按同样的顺序用杯柄挂到不同的挂钩上。"};
+const stamp=t=>{const d=new Date(t*1000),p=n=>String(n).padStart(2,"0"),day=d.toDateString()===new Date().toDateString()?"":`${p(d.getMonth()+1)}-${p(d.getDate())} `;return day+`${p(d.getHours())}:${p(d.getMinutes())}`};   // the reader's own time zone; the date only when it is not today
 const LOGO={robocasa:["logos/robocasa.svg","https://robocasa.ai/",206,37],ruabench:["logos/ruabench.svg","https://ruabench.github.io/",184,50],robodojo:["logos/robodojo.webp","https://robodojo-benchmark.com/",186,39]};
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",COL=["var(--s1)","var(--s3)"],SEEN="var(--s2)",calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store={get(){try{return localStorage.getItem("lang")}catch{return null}},set(v){try{localStorage.setItem("lang",v)}catch{}}};
@@ -290,7 +291,7 @@ function col(b,r2,a){const cur=r2||b,n=cur.now,k0=b.sets[0].key,pc=pct(b),last=b
 function cols(d){const R=id=>(d.round2||[]).find(b=>b.id===id),by=id=>d.benchmarks.find(b=>b.id===id),V=(o,b)=>Object.entries(o).map(([k,v])=>(T.short[k]||"")+v+pct(b)).join(T.sep);
   $("cols").replaceChildren(...d.benchmarks.map(b=>col(b,R(b.id),(d.activity||[]).find(a=>a.id===b.id))));
   $("feed").replaceChildren(el("h3",{},T.feed),el("ol",{},...(d.events||[]).map(e=>{const b=by(e.id),t=["try","check","base"].includes(e.kind)?T.ev[e.kind](e):e.kind==="test"?T.ev.test(V(e.sets,b),e.before&&V(e.before,b)):T.ev[e.kind];
-    return el("li",{class:e.kind==="check"||e.kind==="test"?"key1":""},el("div",{class:"mini"},el("img",{src:LOGO[e.id][0],alt:e.name,width:Math.round(LOGO[e.id][2]*.48),height:Math.round(LOGO[e.id][3]*.48)})),el("span",{},T.genShort(e.round,e.gen)),el("p",{},t),el("time",{datetime:new Date(e.time*1000).toISOString()},T.ago(span(e.time))))})))}
+    return el("li",{class:e.kind==="check"||e.kind==="test"?"key1":""},el("div",{class:"mini"},el("img",{src:LOGO[e.id][0],alt:e.name,width:Math.round(LOGO[e.id][2]*.48),height:Math.round(LOGO[e.id][3]*.48)})),el("span",{},T.genShort(e.round,e.gen)),el("p",{},t),el("time",{datetime:new Date(e.time*1000).toISOString()},stamp(e.time)))})))}
 
 function films(d){const all=d.benchmarks.flatMap(b=>b.clips.map(c=>({...c,bench:b.name})));$("films").hidden=!all.length;if(!all.length)return;
   if(!all.some(c=>c.task===film))film=all[0].task;
