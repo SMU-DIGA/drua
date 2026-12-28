@@ -101,8 +101,10 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 #tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px -8px #1a103a40;padding:10px 13px;font-size:14px;display:none;z-index:9}
 #feed{margin-top:clamp(18px,3vw,44px);background:var(--bg);border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px #1a103a4d;padding:22px 26px 12px}
 #feed ol{margin-top:10px}
-#feed li{display:grid;grid-template-columns:110px 130px minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
-#feed li>span{color:var(--ink2)}#feed .key1>p{font-weight:600}
+#feed li{display:grid;grid-template-columns:120px 130px minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+#feed li>span{color:var(--ink2)}.mini{align-self:center;width:fit-content;border-radius:6px}.mini img{display:block}
+@media (prefers-color-scheme:dark){.mini{background:#f6f4fc;padding:4px 7px}}
+#feed .key1>p{font-weight:600}
 #feed time{color:var(--ink2);font-size:14px;white-space:nowrap}
 .pick{display:flex;flex-direction:column;gap:4px;align-self:start}
 .pick button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 16px;border-radius:12px;transition:background .15s}
@@ -288,7 +290,7 @@ function col(b,r2,a){const cur=r2||b,n=cur.now,k0=b.sets[0].key,pc=pct(b),last=b
 function cols(d){const R=id=>(d.round2||[]).find(b=>b.id===id),by=id=>d.benchmarks.find(b=>b.id===id),V=(o,b)=>Object.entries(o).map(([k,v])=>(T.short[k]||"")+v+pct(b)).join(T.sep);
   $("cols").replaceChildren(...d.benchmarks.map(b=>col(b,R(b.id),(d.activity||[]).find(a=>a.id===b.id))));
   $("feed").replaceChildren(el("h3",{},T.feed),el("ol",{},...(d.events||[]).slice(0,8).map(e=>{const b=by(e.id),t=e.kind==="try"||e.kind==="check"?T.ev[e.kind](e):e.kind==="test"?T.ev.test(V(e.sets,b),V(e.before,b)):T.ev[e.kind];
-    return el("li",{class:e.kind==="check"||e.kind==="test"?"key1":""},el("b",{},e.name),el("span",{},T.genShort(e.round,e.gen)),el("p",{},t),el("time",{datetime:new Date(e.time*1000).toISOString()},T.ago(span(e.time))))})))}
+    return el("li",{class:e.kind==="check"||e.kind==="test"?"key1":""},el("div",{class:"mini"},el("img",{src:LOGO[e.id][0],alt:e.name,width:Math.round(LOGO[e.id][2]*.48),height:Math.round(LOGO[e.id][3]*.48)})),el("span",{},T.genShort(e.round,e.gen)),el("p",{},t),el("time",{datetime:new Date(e.time*1000).toISOString()},T.ago(span(e.time))))})))}
 
 function films(d){const all=d.benchmarks.flatMap(b=>b.clips.map(c=>({...c,bench:b.name})));$("films").hidden=!all.length;if(!all.length)return;
   if(!all.some(c=>c.task===film))film=all[0].task;
