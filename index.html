@@ -106,6 +106,15 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 @media (prefers-color-scheme:dark){.mini{background:#f6f4fc;padding:4px 7px}}
 #feed .key1>p{font-weight:600}
 #feed time{color:var(--ink2);font-size:14px;white-space:nowrap}
+#lessons>li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,44px);padding:26px 0;border-top:1px solid var(--line)}
+#lessons h3{font-size:22px;letter-spacing:-.01em;text-wrap:balance}
+#lessons .why{font-size:16px;color:var(--ink2);text-wrap:pretty}
+.proof>b{display:block;font-size:14px;font-weight:600;color:var(--deep2);line-height:1.4}
+.proof li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px;margin-top:10px}
+.proof li span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600}
+.proof .bar{grid-column:1/-1;margin-top:6px;background:var(--field)}
+.proof .was i{background:var(--past)}
+.proof .small{margin-top:10px}
 .pick{display:flex;flex-direction:column;gap:4px;align-self:start}
 .pick button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 16px;border-radius:12px;transition:background .15s}
 .pick button:hover{background:var(--soft)}
@@ -143,12 +152,12 @@ nav a{display:none}
 .g3,.head,.stage,.heat{grid-template-columns:minmax(0,1fr)}.head p,.show{grid-column:auto}
 #cols{row-gap:18px}.col{grid-row:auto;grid-template-rows:none}
 #feed li{grid-template-columns:minmax(0,1fr) auto}#feed li>span{display:none}#feed li>p{grid-column:1/-1;grid-row:2}
-.show{margin-top:24px}}
+.show{margin-top:24px}#lessons>li{grid-template-columns:minmax(0,1fr);row-gap:12px}}
 @media (max-width:480px){.tabs{display:flex;flex-wrap:wrap}.tabs button{flex:1;padding:7px 4px;font-size:15px}.takes{gap:10px 8px}.cap{padding:7px 9px;font-size:14px}.col>*{padding-inline:20px}#feed{padding:20px 20px 8px}}
 </style>
 </head>
 <body>
-<nav><div class="in"><b>DRUA</b><a href="#results" data-t="navResults"></a><a href="#films" data-t="navFilms"></a><a href="#detail" data-t="navDetail"></a><a href="#limits" data-t="navLimits"></a><button id="lang" type="button"></button></div></nav>
+<nav><div class="in"><b>DRUA</b><a href="#results" data-t="navResults"></a><a href="#learned" data-t="navLearned"></a><a href="#films" data-t="navFilms"></a><a href="#detail" data-t="navDetail"></a><a href="#limits" data-t="navLimits"></a><button id="lang" type="button"></button></div></nav>
 <header class="band hero"><div class="in stage">
 <div><h1><span>Delegative</span> <span>Robot-Use Agents</span></h1>
 <p class="lede" data-t="lede">The agent does not drive the robot. It writes the code that does.</p>
@@ -160,6 +169,7 @@ nav a{display:none}
 </div></header>
 <main>
 <section class="band bench" id="results"><div class="in"><div class="head"><h2 data-t="h2Results"></h2><p data-t="pResults"></p></div><div class="g3" id="cols"></div><div id="feed"></div></div></section>
+<section class="band" id="learned"><div class="in"><div class="head"><h2 data-t="h2Learned"></h2><p data-t="pLearned"></p></div><ol id="lessons"></ol><p class="foot2" data-t="learnedNote"></p></div></section>
 <section class="band" id="films" hidden><div class="in"><div class="head"><h2 data-t="h2Films"></h2><p data-t="pFilms"></p></div><div class="g3"><div class="pick" id="pick"></div><div class="show" id="show"></div></div><p class="foot2" data-t="filmNote"></p></div></section>
 <section class="band detail" id="detail"><div class="in"><div class="head"><h2 data-t="h2Detail"></h2><p data-t="pDetail"></p></div><div class="tabs" id="tabs"></div><div class="heat" id="heat"></div></div></section>
 </main>
@@ -167,7 +177,7 @@ nav a{display:none}
 <div class="foot"><span data-t="foot"></span><a href="https://github.com/SMU-DIGA/drua" data-t="repo"></a></div></div></footer>
 <div id="tip" role="status"></div>
 <script>
-const EN={other:"中文",navResults:"Results",navFilms:"Clips",navDetail:"Every task",navLimits:"Limits",
+const EN={other:"中文",navResults:"Results",navLearned:"What we learned",navFilms:"Clips",navDetail:"Every task",navLimits:"Limits",
 lede:"The agent does not drive the robot. It writes the code that does. Claude Code practises on a few tasks, improves its Python, then rewrites its own notes and tools for the next round. Each version is frozen and tested on tasks it has never seen, with no language model running.",
 gen0:"Generation 0",gen2:"Generation 2",hero0:"Opens it in 1 of 5 tries",hero2:"Opens it in 4 of 5 tries",heroA0:"Play or pause: generation 0 fails to open the dishwasher",heroA2:"Play or pause: generation 2 opens the dishwasher",
 heroNote:"“Open the dishwasher door.” The agent never practised this task. It is our clearest gain, not a typical one: the averages are below.",
@@ -187,6 +197,14 @@ idle:"Waiting",idleWhy:"Round 1 is finished. If the new way of practising works 
 practice:"Practice so far",skill:{pick:"Pick and place",open:"Open and close",turn:"Turn and press",carry:"Move still things",catch:"Handle moving things",operate:"Work valves and buttons",compose:"Multi-step tasks"},thisGen:"practising now",
 otherWords:"Average of the three, asked in other words",skillNote:"Round 2 trains these basics one at a time. Scores are on similar tasks it has not practised. Multi-step tasks start once every skill reaches 50%.",bands:["Tasks with full score","Tasks with part of the score","Tasks at zero"],bandNote:(n,m)=>`The ${n} tasks it has practised. Their average is ${m} of 100.`,
 feed:"Latest steps",ago:t=>`${t} ago`,genShort:(r,g)=>(r===2?"Round 2, gen ":"Generation ")+g,ev:{try:e=>`Practised in the simulator: ${e.ok} of ${e.runs} runs solved`,written:"Finished writing the new version",check:e=>`${e.kept?"New version kept":"New version dropped"}: practised tasks ${e.practised_old} to ${e.practised_new}, tasks it had not practised ${e.old} to ${e.new}`+(e.other_words?`, same requests in other words ${e.other_words[0]} to ${e.other_words[1]}`:""),method:"Improved its own notes and tools",begin:"Round 2 started: a few basic skills first, then combinations",base:e=>`Starting point measured: ${e.score} of 100 on tasks kept back from practice`,test:(a,b)=>`Unseen tasks: ${a}`+(b?` (before: ${b})`:" (starting point)")},short:{atomic_unseen:"single-step ",composite_unseen:"multi-step "},
+h2Learned:"What makes code carry over",pLearned:"The policy is code, so we can open every version, see what changed, and measure what that change did on tasks it had not practised.",
+learnedNote:"As of 28 December 2026. Each finding comes from a single run or comparison. Treat them as leads we are testing, not as proven rules.",
+lessons:[
+["Improve how it sees, not how it handles one thing","Two generations gained about the same in practice. One rebuilt the shared steps, above all how the code sees: take away walls and counters, and treat what is left as things. Tasks it had not practised improved too. The other mostly added special motions for doors and drawers, and those tasks did not improve.","Change on tasks it had not practised",[["Better seeing (practice +30)","+22",22,1],["More motions (practice +28)","−2",0,0]],"RoboCasa, round 2, in percentage points. Generation 2 practised picking and generation 4 doors and drawers, so the skill may also play a part"],
+["Read what is wanted, not the sentence","The code opened the microwave when told “Open the microwave door.” and failed when told “The microwave door should be open.” It knew how to do it but had learned the benchmark's sentences. After it was told to look for the goal in any wording, part of the loss came back.","Runs solved in the same 84 scenes",[["The benchmark's wording","21",25,0],["Other wording","8",9.5,0],["Other wording, new version","12",14.3,1]],"RoboCasa, round 2, generations 3 and 5"],
+["Get the first move right","Once the arm has got stuck, it usually gets stuck again. Trying again from there rarely helps. So we expect more from standing in the right place before reaching than from better recovery.","Practice runs solved",[["The arm never got stuck","85%",85,1],["It got stuck at least once","19%",19,0]],"RoboCasa, round 1, generation 5, 250 runs. Harder scenes also cause more stalls, so this is a link and not proof of a cause"],
+["More code is not more general","The code grew by almost half in two generations, while its score on unseen tasks stayed where it was.","Growth from generation 2 to generation 4",[["Lines of code, 3,332 to 4,923","+48%",48,0],["Score on unseen tasks, 7.5 to 7.1","none",0,1]],"RUABench, round 1. The score is out of 100"],
+["A better practice score can mislead","A version can score better on what it practised and be no better at anything else. That is why every version is also tested on tasks kept back from practice.","Change in one generation",[["Tasks it practised","+6.7",6.7,0],["Tasks it did not","0",0,1]],"RoboDojo, generation 3, in points out of 100"]],
 h2Films:"Same scene, each generation",pFilms:"Pick a task to see how each version of the code handles the same scene. A filled dot means that version solved it.",
 filmNote:"These are unseen tasks, but not typical ones. We picked three RoboCasa tasks that some generation had solved and one, Open Oven, that none had. The RoboDojo task was chosen before there were results. The RUABench task was the only one with any score when we chose it. Runs are repeated for filming, so a clip can differ from the score.",
 quote:s=>`“${s}”`,gen:g=>`Generation ${g}`,solved:"✓ solved",failed:n=>"✗ not solved"+(n?`, ${n} points`:""),play:(t,g,ok)=>`Play or pause: ${t}, generation ${g}, ${ok?"solved":"not solved"}`,
@@ -195,7 +213,7 @@ h2Limits:"Before you quote these numbers",pLimits:"These limits apply to everyth
 limits:[["One run each","Each round was run once. The control experiments that would show whether self-revision is what helps have not been run."],["Not leaderboard scores","RoboDojo and RUABench run on our port to Isaac Sim 6.1, not the official 5.1. Their scores cannot be compared with the official leaderboards."],["RoboDojo is a test set here","The agent practises on object placements we generate. The official scenes are used only for unseen tasks, and we do not enter the leaderboard."],["What the robot code gets","It reads depth images and camera calibration. In RoboDojo and RUABench, the simulation waits while the code computes."],["Different kinds of score","RoboCasa counts full successes. RoboDojo and RUABench give partial credit."],["What unseen means","The agent never gets these tasks, their scenes or their scores. It does invent exercises of its own, and some resemble a test task, such as closing a cabinet."]],
 foot:"Delegative Robot-Use Agents. The source code is not public yet. Benchmark logos belong to their projects.",repo:"This page on GitHub",
 live:a=>a?`Live. Updated ${a} ago`:"Live. Updated just now",stale:a=>`Not updating. Last update ${a} ago`,min:m=>`${m} min`,hour:(h,m)=>`${h} h ${m} min`,day:n=>`${n} days`,fail:"Could not load the results. Reload to try again."};
-const ZH={other:"English",navResults:"成绩",navFilms:"视频",navDetail:"每个任务",navLimits:"注意事项",
+const ZH={other:"English",navResults:"成绩",navLearned:"学到了什么",navFilms:"视频",navDetail:"每个任务",navLimits:"注意事项",
 lede:"Agent 不直接控制机器人，而是写控制机器人的代码。Claude Code 先练习几个任务，改进自己的 Python 代码，再改写自己的笔记和工具，留给下一轮用。每一版代码都会冻结，拿到它从没见过的任务上测试，测试时不运行任何语言模型。",
 gen0:"第 0 代",gen2:"第 2 代",hero0:"5 次里打开 1 次",hero2:"5 次里打开 4 次",heroA0:"播放或暂停：第 0 代没能打开洗碗机",heroA2:"播放或暂停：第 2 代打开了洗碗机",
 heroNote:"任务是“打开洗碗机的门”，agent 从没练习过。这是进步最明显的一个任务，不代表平均水平，平均成绩见下方。",
@@ -215,6 +233,14 @@ idle:"等待中",idleWhy:"第一轮已经跑完。如果新的练法在 RoboCasa
 practice:"练得怎么样",skill:{pick:"拿起和放下",open:"打开和关上",turn:"转动和按压",carry:"搬放静止的东西",catch:"处理移动的东西",operate:"操作阀门和按钮",compose:"多步任务"},thisGen:"正在练",
 otherWords:"三项平均，换一种说法",skillNote:"第二轮一次只练一个基本技能，分数是在没练过的同类任务上测的。每个技能都到 50% 之后，才开始练多步任务。",bands:["满分的任务","拿到部分分的任务","零分的任务"],bandNote:(n,m)=>`一共练过 ${n} 个任务，平均 ${m} 分。`,
 feed:"最近的动态",ago:t=>`${t}前`,genShort:(r,g)=>(r===2?"第二轮 ":"")+`第 ${g} 代`,ev:{try:e=>`在模拟器里练习：${e.runs} 次里成功 ${e.ok} 次`,written:"新版本写完了",check:e=>`${e.kept?"新版本保留":"新版本放弃"}：练过的任务从 ${e.practised_old} 到 ${e.practised_new}，没练过的任务从 ${e.old} 到 ${e.new}`+(e.other_words?`，换种说法从 ${e.other_words[0]} 到 ${e.other_words[1]}`:""),method:"改进了自己的笔记和工具",begin:"第二轮开始：先练几个基本技能，再练组合",base:e=>`测完起点：留着不练的同类任务平均 ${e.score} 分（满分 100）`,test:(a,b)=>`没见过的任务：${a}`+(b?`（上一代：${b}）`:"（起点）")},short:{atomic_unseen:"单步 ",composite_unseen:"多步 "},
+h2Learned:"什么样的代码更能泛化",pLearned:"policy 是代码，所以每个版本都能打开看：改了哪里，这个改动在没练过的任务上带来了什么，都能测出来。",
+learnedNote:"截至 2026 年 12 月 28 日。每一条都只来自一轮实验或一次对比，是我们正在验证的线索，还不是定论。",
+lessons:[
+["改进“怎么看”，而不是“怎么对付某一样东西”","有两代在练习中的进步差不多。其中一代重写了各个任务共用的步骤，尤其是怎么看场景：先去掉墙和台面，剩下的都当成东西。没练过的任务也跟着变好。另一代主要给门和抽屉加了专门的动作，没练过的任务就没有变好。","没练过的任务，成绩变化",[["改进怎么看（练习 +30）","+22",22,1],["增加专门动作（练习 +28）","−2",0,0]],"RoboCasa 第二轮，单位是百分点。第 2 代练的是拿放，第 4 代练的是门和抽屉，技能不同也可能有影响"],
+["读懂要什么，而不是记住句子","对它说“Open the microwave door.”，它能打开微波炉；换成“The microwave door should be open.”就不行了。它会做，只是记住的是 benchmark 的句子。要求它从任何说法里找出目标之后，掉的分回来了一部分。","同样 84 个场景里成功的次数",[["benchmark 的说法","21",25,0],["换一种说法","8",9.5,0],["换一种说法，新版本","12",14.3,1]],"RoboCasa 第二轮，第 3 代和第 5 代"],
+["第一步就要做对","手臂卡住过一次，后面往往还会再卡住，从那里重试很少有用。所以我们认为，伸手之前先站对位置，比卡住之后再补救更值得下功夫。","练习中的成功率",[["手臂没有卡住过","85%",85,1],["至少卡住过一次","19%",19,0]],"RoboCasa 第一轮第 5 代，250 次。难的场景本来就更容易卡住，所以这只说明两者有关，不能证明因果"],
+["代码更多，不等于更通用","两代之间代码多了将近一半，没见过的任务得分却没有变化。","从第 2 代到第 4 代的增长",[["代码行数，3,332 到 4,923","+48%",48,0],["没见过的任务得分，7.5 到 7.1","没有",0,1]],"RUABench 第一轮，得分满分 100"],
+["练习成绩变好，可能是假象","一个版本可以在练过的任务上得分更高，在别的任务上却一点没变。所以每个版本都要用留着不练的任务再考一次。","一代之内的变化",[["练过的任务","+6.7",6.7,0],["没练过的任务","0",0,1]],"RoboDojo 第 3 代，满分 100"]],
 h2Films:"同一个场景，每一代的表现",pFilms:"选一个任务，看每一版代码在同一个场景里怎么做。实心圆点表示那一版完成了任务。",
 filmNote:"这些都是 agent 没见过的任务，但不代表平均水平。RoboCasa 选了三个有某一代完成过的任务，加上一个各代都没完成的 Open Oven。RoboDojo 的任务是在出成绩之前选的。RUABench 选的是当时唯一有得分的任务。视频是重新运行后录的，结果可能和得分不一致。",
 quote:s=>`“${s}”`,gen:g=>`第 ${g} 代`,solved:"✓ 完成",failed:n=>"✗ 没完成"+(n?`，${n} 分`:""),play:(t,g,ok)=>`播放或暂停：${t}，第 ${g} 代，${ok?"完成":"没完成"}`,
@@ -311,6 +337,7 @@ function detail(d){const all=d.benchmarks.flatMap(b=>{const x=(d.round2||[]).fin
 
 function clock(d){const old=Date.now()/1000-d.updated>5400,m=Math.round((Date.now()/1000-d.updated)/60),l=$("live");l.classList.toggle("on",!old&&[...d.benchmarks,...d.round2||[]].some(b=>b.now.state==="running"));l.lastElementChild.textContent=old?T.stale(span(d.updated)):T.live(m<1?"":span(d.updated))}
 function words0(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",T[e.dataset.a]));
+  $("lessons").replaceChildren(...T.lessons.map(([h,why,what,rows,src])=>el("li",{},el("h3",{},h),el("p",{class:"why"},why),el("div",{class:"proof"},el("b",{},what),el("ol",{},...rows.map(([n,v,w,hi])=>{const m=meter(n,w,v);if(!hi)m.classList.add("was");return m})),el("p",{class:"small"},src)))));
   $("lang").textContent=T.other;$("lang").lang=lang==="zh"?"en":"zh-CN";$("limitlist").replaceChildren(...T.limits.map(([a,b])=>el("div",{},el("h3",{},a),el("p",{},b))))}
 function draw(force){if(!D)return;clock(D);cols(D);const k=JSON.stringify([...D.benchmarks,...D.round2||[]].map(({now,...b})=>b));if(force||k!==shown){shown=k;films(D);detail(D)}}
 $("lang").onclick=()=>{lang=lang==="zh"?"en":"zh";T=lang==="zh"?ZH:EN;store.set(lang);const u=new URL(location);if(u.searchParams.has("lang")){u.searchParams.set("lang",lang);history.replaceState(null,"",u)}words0();draw(true)};
