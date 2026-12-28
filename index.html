@@ -168,7 +168,7 @@ heroNote:"“Open the dishwasher door.” The agent never practised this task. I
 steps:[["Write code","Practises new tasks and edits the robot code"],["Check it","Keeps the new code only if it scores at least as well"],["Improve its method","Rewrites its own notes and tools for next time"],["Test on unseen tasks","Frozen code, no language model"]],
 seg:["Write","Check","Improve","Test"],
 chip:(r,g)=>(r===2?"Round 2, gen ":"Generation ")+g,chipEnd:"Round 1 finished",paused:"Paused",
-h2Results:"Three benchmarks, live",pResults:"The purple line is what matters: tasks the agent has never practised. Each generation writes code, checks it, improves its own method, then tests the frozen code on those unseen tasks.",
+h2Results:"Three benchmarks, live",pResults:"The purple line is what matters: official tasks the agent has never been given. Each generation writes code, checks it, improves its own method, then tests the frozen code on those unseen tasks.",
 about:{robocasa:"Kitchen tasks with a mobile arm",ruabench:"Things that move on their own: conveyors, turntables, liquids",robodojo:"Table-top tasks with two arms"},
 set:{atomic_unseen:"Unseen, single-step",composite_unseen:"Unseen, multi-step",unseen_tasks:"Unseen"},line:{unseen:"Unseen tasks",r1:"Unseen, round 1",r2:"Unseen, round 2",seen:"Practised tasks"},
 of:(pc,k,first,r)=>(pc?"of tries succeed on ":"of 100 points on ")+(k==="atomic_unseen"?"unseen single-step tasks":"unseen tasks")+(r?` in round ${r}`:"")+(first==null?"":`, up from ${first}${pc}`)+".",ofFlat:(pc,k,first,r)=>(pc?"of tries succeed on ":"of 100 points on ")+(k==="atomic_unseen"?"unseen single-step tasks":"unseen tasks")+(r?` in round ${r}`:"")+`. It was ${first}${pc} at the start.`,none:"No result yet.",empty:"The first score appears here when the first test ends.",
@@ -178,15 +178,15 @@ now:"Right now",doing:{try:(ts,n)=>`Trying ${ts.length===1?words(ts[0]):ts.lengt
 part:{new:"Testing the new version",old:"Testing the previous version on the same scenes"},testing:"Testing the frozen code on unseen tasks",method:"Rewriting its own notes and tools",
 since:t=>`This step started ${t} ago`,usual:m=>`, usually takes ${m} min`,runs:(a,b)=>`${a} of ${b} runs done`,counts:c=>`So far: ${c.tries} practice ${c.tries===1?"session":"sessions"}, ${c.scripts} scripts run, ${c.edits} edits.`,
 idle:"Waiting",idleWhy:"Round 1 is finished. If the new way of practising works on RoboCasa, round 2 starts here too.",idlePaused:"This experiment is paused.",
-practice:"Practice so far",skill:{pick:"Pick and place",open:"Open and close",turn:"Turn and press",compose:"Multi-step tasks"},thisGen:"practising now",
+practice:"Practice so far",skill:{pick:"Pick and place",open:"Open and close",turn:"Turn and press",carry:"Move still things",catch:"Handle moving things",operate:"Work valves and buttons",compose:"Multi-step tasks"},thisGen:"practising now",
 skillNote:"Round 2 trains these basics one at a time. Scores are on similar tasks it has not practised. Multi-step tasks start once every skill reaches 50%.",bands:["Tasks with full score","Tasks with part of the score","Tasks at zero"],bandNote:(n,m)=>`The ${n} tasks it has practised. Their average is ${m} of 100.`,
 feed:"Latest steps",ago:t=>`${t} ago`,genShort:(r,g)=>(r===2?"Round 2, gen ":"Generation ")+g,ev:{try:e=>`Practised in the simulator: ${e.ok} of ${e.runs} runs solved`,written:"Finished writing the new version",check:e=>`${e.kept?"New version kept":"New version dropped"}: practised tasks ${e.practised_old} to ${e.practised_new}, tasks it had not practised ${e.old} to ${e.new}`,method:"Improved its own notes and tools",test:(a,b)=>`Unseen tasks: ${a} (before: ${b})`},short:{atomic_unseen:"single-step ",composite_unseen:"multi-step "},
 h2Films:"Same scene, each generation",pFilms:"Pick a task to see how each version of the code handles the same scene. A filled dot means that version solved it.",
 filmNote:"These are unseen tasks, but not typical ones. We picked three RoboCasa tasks that some generation had solved and one, Open Oven, that none had. The RUABench task was the only one with any score when we chose it. The RoboDojo task was chosen before there were results. Runs are repeated for filming, so a clip can differ from the score.",
 quote:s=>`“${s}”`,gen:g=>`Generation ${g}`,solved:"✓ solved",failed:n=>"✗ not solved"+(n?`, ${n} points`:""),play:(t,g,ok)=>`Play or pause: ${t}, generation ${g}, ${ok?"solved":"not solved"}`,
-round:n=>`round ${n}`,h2Detail:"Every task, every generation",pDetail:"Scores are out of 100, for tasks the agent has never practised. It never sees these results.",tries:n=>n===1?"1 try per task":`${n} tries per task`,noScore:n=>`No score yet on ${n} tasks: `,genCol:"Unseen, by generation",sep:", ",end:".",
+round:n=>`round ${n}`,h2Detail:"Every task, every generation",pDetail:"Scores are out of 100, on official tasks the agent has never been given. It never sees these results.",tries:n=>n===1?"1 try per task":`${n} tries per task`,noScore:n=>`No score yet on ${n} tasks: `,genCol:"Unseen, by generation",sep:", ",end:".",
 h2Limits:"Before you quote these numbers",pLimits:"These limits apply to everything above.",
-limits:[["One run each","Each round was run once. The control experiments that would show whether self-revision is what helps have not been run."],["Not leaderboard scores","RUABench and RoboDojo run on our port to Isaac Sim 6.1, not the official 5.1. Their scores cannot be compared with the official leaderboards."],["RoboDojo is a test set here","The agent practises on object placements we generate. The official scenes are used only for unseen tasks, and we do not enter the leaderboard."],["What the robot code gets","It reads depth images and camera calibration. In RUABench and RoboDojo, the simulation waits while the code computes."],["Different kinds of score","RoboCasa counts full successes. RUABench and RoboDojo give partial credit."],["Practised tasks change","More tasks join the practised set each generation, so the grey line is not a fixed yardstick."]],
+limits:[["One run each","Each round was run once. The control experiments that would show whether self-revision is what helps have not been run."],["Not leaderboard scores","RUABench and RoboDojo run on our port to Isaac Sim 6.1, not the official 5.1. Their scores cannot be compared with the official leaderboards."],["RoboDojo is a test set here","The agent practises on object placements we generate. The official scenes are used only for unseen tasks, and we do not enter the leaderboard."],["What the robot code gets","It reads depth images and camera calibration. In RUABench and RoboDojo, the simulation waits while the code computes."],["Different kinds of score","RoboCasa counts full successes. RUABench and RoboDojo give partial credit."],["What unseen means","The agent never gets these tasks, their scenes or their scores. It does invent exercises of its own, and some resemble a test task, such as closing a cabinet."]],
 foot:"Delegative Robot-Use Agents. The source code is not public yet.",repo:"This page on GitHub",
 live:a=>a?`Live. Updated ${a} ago`:"Live. Updated just now",stale:a=>`Not updating. Last update ${a} ago`,min:m=>`${m} min`,hour:(h,m)=>`${h} h ${m} min`,day:n=>`${n} days`,fail:"Could not load the results. Reload to try again."};
 const ZH={other:"English",navResults:"成绩",navFilms:"视频",navDetail:"每个任务",navLimits:"注意事项",
@@ -196,7 +196,7 @@ heroNote:"任务是“打开洗碗机的门”，agent 从没练习过。这是�
 steps:[["写代码","练习新任务，修改控制机器人的代码"],["检查","新代码得分不低于旧代码才保留"],["改进方法","改写自己的笔记和工具，留给下一轮"],["测试没见过的任务","代码冻结，不运行语言模型"]],
 seg:["写代码","检查","改进方法","测试"],
 chip:(r,g)=>(r===2?"第二轮 ":"")+`第 ${g} 代`,chipEnd:"第一轮已完成",paused:"已暂停",
-h2Results:"三个 benchmark，实时进展",pResults:"重点看紫线：agent 从没练习过的任务。每一代走四步：写代码，检查，改进自己的方法，最后把冻结的代码拿到没见过的任务上测试。",
+h2Results:"三个 benchmark，实时进展",pResults:"重点看紫线：从没给过 agent 的官方任务。每一代走四步：写代码，检查，改进自己的方法，最后把冻结的代码拿到没见过的任务上测试。",
 about:{robocasa:"厨房任务，可移动的单臂机器人",ruabench:"会自己动的东西：传送带、转盘、液体",robodojo:"桌面任务，双臂机器人"},
 set:{atomic_unseen:"没见过，单步",composite_unseen:"没见过，多步",unseen_tasks:"没见过"},line:{unseen:"没见过的任务",r1:"没见过，第一轮",r2:"没见过，第二轮",seen:"练习过的任务"},
 of:(pc,k,first,r)=>(r?`第${"一二"[r-1]}轮，`:"")+(k==="atomic_unseen"?"没见过的单步任务的":"没见过的任务的")+(pc?"成功率":"平均分，满分 100")+(first==null?"":`，最开始是 ${first}${pc}`)+"。",none:"还没有成绩。",empty:"第一次测试结束后，成绩会显示在这里。",
@@ -206,15 +206,15 @@ now:"现在在做",doing:{try:(ts,n)=>`在模拟器里试跑${ts.length===1?` ${
 part:{new:"测试新版本",old:"用同样的场景测试上一个版本"},testing:"用冻结的代码测试没见过的任务",method:"改写自己的笔记和工具",
 since:t=>`这一步开始于 ${t}前`,usual:m=>`，通常要 ${m} 分钟`,runs:(a,b)=>`已跑完 ${a} 次，共 ${b} 次`,counts:c=>`到目前为止：试跑 ${c.tries} 次，跑脚本 ${c.scripts} 次，修改 ${c.edits} 次。`,
 idle:"等待中",idleWhy:"第一轮已经跑完。如果新的练法在 RoboCasa 上有效，这里也会开始第二轮。",idlePaused:"这个实验已暂停。",
-practice:"练得怎么样",skill:{pick:"拿起和放下",open:"打开和关上",turn:"转动和按压",compose:"多步任务"},thisGen:"正在练",
+practice:"练得怎么样",skill:{pick:"拿起和放下",open:"打开和关上",turn:"转动和按压",carry:"搬放静止的东西",catch:"处理移动的东西",operate:"操作阀门和按钮",compose:"多步任务"},thisGen:"正在练",
 skillNote:"第二轮一次只练一个基本技能，分数是在没练过的同类任务上测的。每个技能都到 50% 之后，才开始练多步任务。",bands:["满分的任务","拿到部分分的任务","零分的任务"],bandNote:(n,m)=>`一共练过 ${n} 个任务，平均 ${m} 分。`,
 feed:"最近的动态",ago:t=>`${t}前`,genShort:(r,g)=>(r===2?"第二轮 ":"")+`第 ${g} 代`,ev:{try:e=>`在模拟器里练习：${e.runs} 次里成功 ${e.ok} 次`,written:"新版本写完了",check:e=>`${e.kept?"新版本保留":"新版本放弃"}：练过的任务从 ${e.practised_old} 到 ${e.practised_new}，没练过的任务从 ${e.old} 到 ${e.new}`,method:"改进了自己的笔记和工具",test:(a,b)=>`没见过的任务：${a}（上一代：${b}）`},short:{atomic_unseen:"单步 ",composite_unseen:"多步 "},
 h2Films:"同一个场景，每一代的表现",pFilms:"选一个任务，看每一版代码在同一个场景里怎么做。实心圆点表示那一版完成了任务。",
 filmNote:"这些都是 agent 没见过的任务，但不代表平均水平。RoboCasa 选了三个有某一代完成过的任务，加上一个各代都没完成的 Open Oven。RUABench 选的是当时唯一有得分的任务。RoboDojo 的任务是在出成绩之前选的。视频是重新运行后录的，结果可能和得分不一致。",
 quote:s=>`“${s}”`,gen:g=>`第 ${g} 代`,solved:"✓ 完成",failed:n=>"✗ 没完成"+(n?`，${n} 分`:""),play:(t,g,ok)=>`播放或暂停：${t}，第 ${g} 代，${ok?"完成":"没完成"}`,
-round:n=>["","第一轮","第二轮"][n],h2Detail:"每个任务，每一代",pDetail:"满分 100，都是 agent 从没练习过的任务。它看不到这些成绩。任务名保留官方英文。",tries:n=>`每个任务试 ${n} 次`,noScore:n=>`还有 ${n} 个任务没有得分：`,genCol:"没见过，按代",sep:"、",end:"。",
+round:n=>["","第一轮","第二轮"][n],h2Detail:"每个任务，每一代",pDetail:"满分 100，都是从没给过 agent 的官方任务。它看不到这些成绩。任务名保留官方英文。",tries:n=>`每个任务试 ${n} 次`,noScore:n=>`还有 ${n} 个任务没有得分：`,genCol:"没见过，按代",sep:"、",end:"。",
 h2Limits:"引用这些数字之前",pLimits:"下面几点适用于本页所有成绩。",
-limits:[["每一轮只跑了一次","还没有做对照实验，所以不能说明是“自己改进方法”起了作用。"],["不是榜单成绩","RUABench 和 RoboDojo 跑在我们移植的 Isaac Sim 6.1 上，官方用的是 5.1，得分不能和官方榜单比较。"],["RoboDojo 只当测试集用","Agent 练习用的是我们自己生成的物体摆放，官方场景只用来测没见过的任务。我们不提交榜单。"],["机器人代码能用什么","它能读取深度图像和相机参数。在 RUABench 和 RoboDojo 里，代码计算时仿真会暂停等待。"],["计分方式不同","RoboCasa 只算完全成功。RUABench 和 RoboDojo 完成一部分也有分。"],["练习过的任务会变","每一代都会加入新的练习任务，所以灰线前后不能直接比较。"]],
+limits:[["每一轮只跑了一次","还没有做对照实验，所以不能说明是“自己改进方法”起了作用。"],["不是榜单成绩","RUABench 和 RoboDojo 跑在我们移植的 Isaac Sim 6.1 上，官方用的是 5.1，得分不能和官方榜单比较。"],["RoboDojo 只当测试集用","Agent 练习用的是我们自己生成的物体摆放，官方场景只用来测没见过的任务。我们不提交榜单。"],["机器人代码能用什么","它能读取深度图像和相机参数。在 RUABench 和 RoboDojo 里，代码计算时仿真会暂停等待。"],["计分方式不同","RoboCasa 只算完全成功。RUABench 和 RoboDojo 完成一部分也有分。"],["“没见过”是什么意思","我们从不给 agent 这些任务、场景和成绩。但它会自己出题练习，其中有些和考题相似，比如关橱柜门。"]],
 foot:"Delegative Robot-Use Agents。源代码暂未公开。",repo:"本页的 GitHub 仓库",
 live:a=>a?`直播中，${a}前更新`:"直播中，刚刚更新",stale:a=>`已停止更新，上次更新在 ${a}前`,min:m=>`${m} 分钟`,hour:(h,m)=>`${h} 小时 ${m} 分钟`,day:n=>`${n} 天`,fail:"成绩没有加载出来，请刷新重试。"};
 const SAY={OpenDishwasher:"打开洗碗机的门。",PickPlaceCounterToSink:"把台面上的青柠放进水槽。",TurnOnBlender:"按电源键打开搅拌机。",OpenOven:"打开烤箱的门。","W-CUP-RESCUE-01":"按到达顺序救下两个移动的杯子，再按同样的顺序用杯柄挂到不同的挂钩上。"};
@@ -265,7 +265,7 @@ function now(b,cur,a){const n=cur.now,segs=el("ol",{class:"segs"},...T.seg.map((
     el("p",{class:"small"},T.since(span(a.since))+(a.usual?T.usual(a.usual):"")+T.end),a.counts&&a.phase===0?el("p",{class:"small"},T.counts(a.counts)):null)}
 
 function practice(cur){const g=cur.gens.at(-1),pc=pct(cur);
-  if(g?.skills)return el("div",{class:"how"},el("b",{},T.practice),el("ol",{},...Object.entries(g.skills).map(([k,v])=>meter(T.skill[k],v,v+"%",cur.practising===k?T.thisGen:""))),el("p",{class:"small"},T.skillNote));
+  if(g?.skills)return el("div",{class:"how"},el("b",{},T.practice),el("ol",{},...Object.entries(g.skills).map(([k,v])=>meter(T.skill[k],v,v+pc,cur.practising===k?T.thisGen:""))),el("p",{class:"small"},T.skillNote));
   if(!g?.seen_tasks)return el("div",{class:"how"},el("b",{},T.practice),el("p",{class:"small"},T.none));
   const t=Object.values(g.seen_tasks),n=t.length,c=[t.filter(v=>v>=99.5).length,0,t.filter(v=>v===0).length];c[1]=n-c[0]-c[2];
   return el("div",{class:"how"},el("b",{},T.practice),el("ol",{},...T.bands.map((l,i)=>meter(l,100*c[i]/n,String(c[i])))),el("p",{class:"small"},T.bandNote(n,g.seen+pc)))}
@@ -273,15 +273,15 @@ function practice(cur){const g=cur.gens.at(-1),pc=pct(cur);
 function col(b,r2,a){const cur=r2||b,n=cur.now,k0=b.sets[0].key,pc=pct(b),last=b.gens.at(-1),run=n.state==="running";
   const head=el("div",{class:"top"},el("div",{class:"row"},el("h3",{},b.name),el("span",{class:"chip"+(run?" on":"")},el("span",{class:"dot"}),n.state==="finished"?T.chipEnd:run?T.chip(r2?2:1,n.gen):T.paused)),el("p",{class:"small"},T.about[b.id]));
   if(!last)return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},"–"),el("p",{class:"of"},T.none)),el("div",{},el("div",{class:"empty"},T.empty)),el("div"),now(b,cur,a),practice(cur));
-  const line=(x,name,color)=>({name,col:color,pts:x.gens.map(g=>[g.gen,g.sets[k0].mean,g.sets[k0].ci])}),seen=cur.gens.filter(g=>g.seen!=null).map(g=>[g.gen,g.seen]),
+  const line=(x,name,color)=>({name,col:color,pts:x.gens.map(g=>[g.gen,g.sets[k0].mean,g.sets[k0].ci])}),src=cur.gens.length?cur:b,seen=src.gens.filter(g=>g.seen!=null).map(g=>[g.gen,g.seen]),
     S=r2?.gens.length?[line(r2,T.line.r2,"var(--s1)"),line(b,T.line.r1,"var(--s3)")]:[line(b,T.line.unseen,"var(--s1)")];
   if(seen.length)S.push({name:T.line.seen,col:SEEN,pts:seen,dash:"5 5"});
   const best=r2?.gens.length&&r2.gens.at(-1).sets[k0].mean>last.sets[k0].mean?r2:b,z=best.gens.at(-1),f=best.gens[0],q=z.gain,v=z.sets[k0].mean,o=best.gens.length>1?f.sets[k0].mean:null,rn=r2?(best===r2?2:1):0,k1=b.sets[1]?.key,rt=best===b&&b.retest?.sets[k0];
   return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},v+pc),el("p",{class:"of"},(o!=null&&v<=o&&T.ofFlat||T.of)(pc,k0,o,rn))),plot(b.name,S,pc),
-    el("p",{class:"verdict"},q?el("b",{},q.ci[0]>0?T.better:q.ci[1]<0?T.worse:T.flat):null,(q?T.gain(signed(q.mean),signed(q.ci[0]),signed(q.ci[1]),pc):"")+(rt?T.retest(b.retest.episodes,rt.first,rt.last):"")+(k1?T.multi(f.sets[k1].mean,z.sets[k1].mean):"")),now(b,cur,a),practice(cur))}
+    el("p",{class:"verdict"},q?el("b",{},q.ci[0]>0?T.better:q.ci[1]<0?T.worse:T.flat):null,(q?T.gain(signed(q.mean),signed(q.ci[0]),signed(q.ci[1]),pc):"")+(rt?T.retest(b.retest.episodes,rt.first,rt.last):"")+(k1?T.multi(f.sets[k1].mean,z.sets[k1].mean):"")),now(b,cur,a),practice(src))}
 
-function cols(d){const R=d.round2,by=id=>d.benchmarks.find(b=>b.id===id),V=(o,b)=>Object.entries(o).map(([k,v])=>(T.short[k]||"")+v+pct(b)).join(T.sep),two=id=>R&&R.id===id;
-  $("cols").replaceChildren(...d.benchmarks.map(b=>col(b,two(b.id)?R:null,(d.activity||[]).find(a=>a.id===b.id))));
+function cols(d){const R=id=>(d.round2||[]).find(b=>b.id===id),by=id=>d.benchmarks.find(b=>b.id===id),V=(o,b)=>Object.entries(o).map(([k,v])=>(T.short[k]||"")+v+pct(b)).join(T.sep);
+  $("cols").replaceChildren(...d.benchmarks.map(b=>col(b,R(b.id),(d.activity||[]).find(a=>a.id===b.id))));
   $("feed").replaceChildren(el("h3",{},T.feed),el("ol",{},...(d.events||[]).slice(0,8).map(e=>{const b=by(e.id),t=e.kind==="try"||e.kind==="check"?T.ev[e.kind](e):e.kind==="test"?T.ev.test(V(e.sets,b),V(e.before,b)):T.ev[e.kind];
     return el("li",{class:e.kind==="check"||e.kind==="test"?"key1":""},el("b",{},e.name),el("span",{},T.genShort(e.round,e.gen)),el("p",{},t),el("time",{datetime:new Date(e.time*1000).toISOString()},T.ago(span(e.time))))})))}
 
@@ -292,7 +292,7 @@ function films(d){const all=d.benchmarks.flatMap(b=>b.clips.map(c=>({...c,bench:
   $("show").replaceChildren(el("p",{class:"say"},T.quote(T===ZH&&SAY[c.task]||c.instruction)),el("div",{class:"takes"},...c.takes.map(t=>arm(el("button",{type:"button",class:"vid","aria-label":T.play(words(c.task),t.gen,t.success)},
     el("video",{src:t.file,loop:"",playsinline:"",preload:"metadata"}),el("span",{class:"cap"},el("b",{},T.gen(t.gen)),el("span",{class:t.success?"ok":"no"},t.success?T.solved:T.failed(t.score))))))))}
 
-function detail(d){const all=d.benchmarks.flatMap(b=>d.round2?.gens.length&&b.id===d.round2.id?[{...b,name:`${b.name} ${T.round(1)}`},{...d.round2,id:"round2",name:`${b.name} ${T.round(2)}`}]:[b]);$("tabs").replaceChildren(...all.map(b=>{const x=el("button",{type:"button","aria-pressed":String(b.id===tab)},b.name);x.onclick=()=>{tab=b.id;detail(D)};return x}));
+function detail(d){const all=d.benchmarks.flatMap(b=>{const x=(d.round2||[]).find(x=>x.id===b.id&&x.gens.length);return x?[{...b,name:`${b.name} ${T.round(1)}`},{...x,id:b.id+"2",name:`${b.name} ${T.round(2)}`}]:[b]});$("tabs").replaceChildren(...all.map(b=>{const x=el("button",{type:"button","aria-pressed":String(b.id===tab)},b.name);x.onclick=()=>{tab=b.id;detail(D)};return x}));
   const b=all.find(b=>b.id===tab)||all[0],H=[el("h3",{},b.name),el("p",{class:"small"},b.gens.length?T.tries(b.episodes):T.none)];
   if(b.gens.length)for(const s of b.sets){const cells=t=>b.gens.map(g=>g.sets[s.key].tasks[t]),sum=t=>cells(t).reduce((a,c)=>a+c,0),ts=Object.keys(b.gens[0].sets[s.key].tasks),any=ts.filter(t=>sum(t)>0).sort((p,q)=>sum(q)-sum(p)),none=ts.filter(t=>!sum(t));
     const tb=any.length?el("table",{},el("thead",{},el("tr",{},el("th",{},b.sets.length>1?T.set[s.key]:T.genCol),...b.gens.map(g=>el("th",{scope:"col","aria-label":T.gen(g.gen)},String(g.gen))))),
@@ -301,10 +301,10 @@ function detail(d){const all=d.benchmarks.flatMap(b=>d.round2?.gens.length&&b.id
     b.sets.length>1?H.push(el("div",{},tb,rs)):H.push(...[tb&&el("div",{},tb),rs].filter(Boolean))}
   $("heat").replaceChildren(...H);}
 
-function clock(d){const old=Date.now()/1000-d.updated>5400,m=Math.round((Date.now()/1000-d.updated)/60),l=$("live");l.classList.toggle("on",!old&&[...d.benchmarks,d.round2].some(b=>b?.now.state==="running"));l.lastElementChild.textContent=old?T.stale(span(d.updated)):T.live(m<1?"":span(d.updated))}
+function clock(d){const old=Date.now()/1000-d.updated>5400,m=Math.round((Date.now()/1000-d.updated)/60),l=$("live");l.classList.toggle("on",!old&&[...d.benchmarks,...d.round2||[]].some(b=>b.now.state==="running"));l.lastElementChild.textContent=old?T.stale(span(d.updated)):T.live(m<1?"":span(d.updated))}
 function words0(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",T[e.dataset.a]));
   $("lang").textContent=T.other;$("lang").lang=lang==="zh"?"en":"zh-CN";$("limitlist").replaceChildren(...T.limits.map(([a,b])=>el("div",{},el("h3",{},a),el("p",{},b))))}
-function draw(force){if(!D)return;clock(D);cols(D);const k=JSON.stringify([...D.benchmarks,D.round2||{}].map(({now,...b})=>b));if(force||k!==shown){shown=k;films(D);detail(D)}}
+function draw(force){if(!D)return;clock(D);cols(D);const k=JSON.stringify([...D.benchmarks,...D.round2||[]].map(({now,...b})=>b));if(force||k!==shown){shown=k;films(D);detail(D)}}
 $("lang").onclick=()=>{lang=lang==="zh"?"en":"zh";T=lang==="zh"?ZH:EN;store.set(lang);const u=new URL(location);if(u.searchParams.has("lang")){u.searchParams.set("lang",lang);history.replaceState(null,"",u)}words0();draw(true)};
 async function tick(){try{D=await(await fetch("data.json?"+Date.now(),{cache:"no-store"})).json();draw()}catch(e){if(!D)$("live").lastElementChild.textContent=T.fail}}
 words0();document.querySelectorAll(".pair .vid").forEach(arm);tick();setInterval(tick,60000);
