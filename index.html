@@ -65,6 +65,10 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .col{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;background:var(--bg);border-radius:18px;box-shadow:0 0 0 1px var(--hair),0 14px 34px -26px #1a103a4d;overflow:hidden}
 .col>*{padding-inline:26px}
 .top{padding-top:24px}.top .row{flex-wrap:nowrap;align-items:center}.top h3{font-size:23px;font-stretch:108%;letter-spacing:-.01em}
+.logo{display:flex;align-items:center;width:fit-content;height:52px;border-radius:12px}
+.logo img{display:block;width:auto;max-width:100%}
+@media (prefers-color-scheme:dark){.logo{background:#f6f4fc;padding:0 14px;height:60px}}
+.top .chip{margin:14px 0 10px}
 .chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:1;white-space:nowrap;padding:7px 11px;border-radius:99px;background:var(--field);color:var(--deep2)}
 .chip .dot{width:8px;height:8px}
 .big{font-size:clamp(46px,4.8vw,64px);line-height:1;margin:20px 0 8px;font-variant-numeric:tabular-nums}
@@ -187,7 +191,7 @@ quote:s=>`“${s}”`,gen:g=>`Generation ${g}`,solved:"✓ solved",failed:n=>"�
 round:n=>`round ${n}`,h2Detail:"Every task, every generation",pDetail:"Scores are out of 100, on official tasks the agent has never been given. It never sees these results.",tries:n=>n===1?"1 try per task":`${n} tries per task`,noScore:n=>`No score yet on ${n} tasks: `,genCol:"Unseen, by generation",sep:", ",end:".",
 h2Limits:"Before you quote these numbers",pLimits:"These limits apply to everything above.",
 limits:[["One run each","Each round was run once. The control experiments that would show whether self-revision is what helps have not been run."],["Not leaderboard scores","RUABench and RoboDojo run on our port to Isaac Sim 6.1, not the official 5.1. Their scores cannot be compared with the official leaderboards."],["RoboDojo is a test set here","The agent practises on object placements we generate. The official scenes are used only for unseen tasks, and we do not enter the leaderboard."],["What the robot code gets","It reads depth images and camera calibration. In RUABench and RoboDojo, the simulation waits while the code computes."],["Different kinds of score","RoboCasa counts full successes. RUABench and RoboDojo give partial credit."],["What unseen means","The agent never gets these tasks, their scenes or their scores. It does invent exercises of its own, and some resemble a test task, such as closing a cabinet."]],
-foot:"Delegative Robot-Use Agents. The source code is not public yet.",repo:"This page on GitHub",
+foot:"Delegative Robot-Use Agents. The source code is not public yet. Benchmark logos belong to their projects.",repo:"This page on GitHub",
 live:a=>a?`Live. Updated ${a} ago`:"Live. Updated just now",stale:a=>`Not updating. Last update ${a} ago`,min:m=>`${m} min`,hour:(h,m)=>`${h} h ${m} min`,day:n=>`${n} days`,fail:"Could not load the results. Reload to try again."};
 const ZH={other:"English",navResults:"成绩",navFilms:"视频",navDetail:"每个任务",navLimits:"注意事项",
 lede:"Agent 不直接控制机器人，而是写控制机器人的代码。Claude Code 先练习几个任务，改进自己的 Python 代码，再改写自己的笔记和工具，留给下一轮用。每一版代码都会冻结，拿到它从没见过的任务上测试，测试时不运行任何语言模型。",
@@ -215,9 +219,10 @@ quote:s=>`“${s}”`,gen:g=>`第 ${g} 代`,solved:"✓ 完成",failed:n=>"✗ �
 round:n=>["","第一轮","第二轮"][n],h2Detail:"每个任务，每一代",pDetail:"满分 100，都是从没给过 agent 的官方任务。它看不到这些成绩。任务名保留官方英文。",tries:n=>`每个任务试 ${n} 次`,noScore:n=>`还有 ${n} 个任务没有得分：`,genCol:"没见过，按代",sep:"、",end:"。",
 h2Limits:"引用这些数字之前",pLimits:"下面几点适用于本页所有成绩。",
 limits:[["每一轮只跑了一次","还没有做对照实验，所以不能说明是“自己改进方法”起了作用。"],["不是榜单成绩","RUABench 和 RoboDojo 跑在我们移植的 Isaac Sim 6.1 上，官方用的是 5.1，得分不能和官方榜单比较。"],["RoboDojo 只当测试集用","Agent 练习用的是我们自己生成的物体摆放，官方场景只用来测没见过的任务。我们不提交榜单。"],["机器人代码能用什么","它能读取深度图像和相机参数。在 RUABench 和 RoboDojo 里，代码计算时仿真会暂停等待。"],["计分方式不同","RoboCasa 只算完全成功。RUABench 和 RoboDojo 完成一部分也有分。"],["“没见过”是什么意思","我们从不给 agent 这些任务、场景和成绩。但它会自己出题练习，其中有些和考题相似，比如关橱柜门。"]],
-foot:"Delegative Robot-Use Agents。源代码暂未公开。",repo:"本页的 GitHub 仓库",
+foot:"Delegative Robot-Use Agents。源代码暂未公开。各 benchmark 的 logo 归其项目所有。",repo:"本页的 GitHub 仓库",
 live:a=>a?`直播中，${a}前更新`:"直播中，刚刚更新",stale:a=>`已停止更新，上次更新在 ${a}前`,min:m=>`${m} 分钟`,hour:(h,m)=>`${h} 小时 ${m} 分钟`,day:n=>`${n} 天`,fail:"成绩没有加载出来，请刷新重试。"};
 const SAY={OpenDishwasher:"打开洗碗机的门。",PickPlaceCounterToSink:"把台面上的青柠放进水槽。",TurnOnBlender:"按电源键打开搅拌机。",OpenOven:"打开烤箱的门。","W-CUP-RESCUE-01":"按到达顺序救下两个移动的杯子，再按同样的顺序用杯柄挂到不同的挂钩上。"};
+const LOGO={robocasa:["logos/robocasa.svg","https://robocasa.ai/",206,37],ruabench:["logos/ruabench.svg","https://ruabench.github.io/",184,50],robodojo:["logos/robodojo.webp","https://robodojo-benchmark.com/",186,39]};
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",COL=["var(--s1)","var(--s3)"],SEEN="var(--s2)",calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store={get(){try{return localStorage.getItem("lang")}catch{return null}},set(v){try{localStorage.setItem("lang",v)}catch{}}};
 let lang=new URLSearchParams(location.search).get("lang")||store.get()||(navigator.language||"en").slice(0,2);if(lang!=="zh")lang="en";
@@ -271,7 +276,7 @@ function practice(cur){const g=cur.gens.at(-1),pc=pct(cur);
   return el("div",{class:"how"},el("b",{},T.practice),el("ol",{},...T.bands.map((l,i)=>meter(l,100*c[i]/n,String(c[i])))),el("p",{class:"small"},T.bandNote(n,g.seen+pc)))}
 
 function col(b,r2,a){const cur=r2||b,n=cur.now,k0=b.sets[0].key,pc=pct(b),last=b.gens.at(-1),run=n.state==="running";
-  const head=el("div",{class:"top"},el("div",{class:"row"},el("h3",{},b.name),el("span",{class:"chip"+(run?" on":"")},el("span",{class:"dot"}),n.state==="finished"?T.chipEnd:run?T.chip(r2?2:1,n.gen):T.paused)),el("p",{class:"small"},T.about[b.id]));
+  const [logo,site,w,h]=LOGO[b.id],head=el("div",{class:"top"},el("h3",{},el("a",{class:"logo",href:site},el("img",{src:logo,alt:b.name,width:w,height:h}))),el("div",{},el("span",{class:"chip"+(run?" on":"")},el("span",{class:"dot"}),n.state==="finished"?T.chipEnd:run?T.chip(r2?2:1,n.gen):T.paused)),el("p",{class:"small"},T.about[b.id]));
   if(!last)return el("article",{class:"col"},head,el("div",{},el("p",{class:"big"},"–"),el("p",{class:"of"},T.none)),el("div",{},el("div",{class:"empty"},T.empty)),el("div"),now(b,cur,a),practice(cur));
   const line=(x,name,color)=>({name,col:color,pts:x.gens.map(g=>[g.gen,g.sets[k0].mean,g.sets[k0].ci])}),src=cur.gens.length?cur:b,seen=src.gens.filter(g=>g.seen!=null).map(g=>[g.gen,g.seen]),
     S=r2?.gens.length?[line(r2,T.line.r2,"var(--s1)"),line(b,T.line.r1,"var(--s3)")]:[line(b,T.line.unseen,"var(--s1)")];
